@@ -214,6 +214,17 @@ matches. It checks the match finds that item, and only that one.
 
 ## Testing
 
+### Trying it with an AI
+
+Choose Make a plugin in the Plugins menu with the app in front, and pick Claude, ChatGPT or Gemini. With Claude Code,
+OpenAI's Codex or Google's Gemini CLI installed, the AI opens in the plugin's folder and works the way a developer
+would: it looks at the app, writes the plugin, checks it, installs it, and tries it with `turnover-plugin try`,
+hearing what TurnOver says. TurnOver presses the keys for it, says aloud that an AI is trying keys, and only in that
+app for three hours; keys that quit, close or delete are refused, and Stop AIs trying keys in the Plugins menu ends
+it. When the plugin format can't do what's needed, the AI writes a parts request instead. Without those tools,
+ChatGPT and Gemini work through their websites: the brief is copied for you to paste.
+
+
 The tool is inside TurnOver: `/Applications/TurnOver.app/Contents/MacOS/turnover-plugin`.
 
 ```
@@ -225,6 +236,8 @@ turnover-plugin install "<plugin folder>"        install; applies the next time 
 turnover-plugin list                             what is installed
 turnover-plugin listen                           what TurnOver says, live, while you try the app
 turnover-plugin explain <key> [app]              which command a key reaches there, and who else would answer it
+turnover-plugin try <app> <key>…                 TurnOver presses the keys in the app ("wait 1" waits) and prints what it
+                                                 said; only for an app you chose Make a plugin for, in the last 3 hours
 ```
 
 ### Tests that travel with the plugin

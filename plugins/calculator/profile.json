@@ -14,9 +14,11 @@
     { "key": "turnover+control+shift+s", "letter": "s", "description": "Scientific calculator", "action": "menu",
       "menu": ["View", "Scientific"], "say": "Scientific" },
 
-    // "press": presses a button. Matched by its identifier, which stays the same in every language.
+    // "press": presses a button. Matched by its identifier, which stays the same in every language. The clear
+    // button is "AllClear" when the display shows 0 and "Clear" once a number is in, so "*Clear" matches both
+    // (found by an AI trying the key, 14 Oct 2026).
     { "key": "turnover+control+shift+a", "letter": "a", "description": "All clear", "action": "press",
-      "target": { "identifier": "AllClear" }, "say": "Cleared" },
+      "target": { "identifier": "*Clear" }, "say": "Cleared" },
     { "key": "turnover+control+shift+h", "letter": "h", "description": "Show or hide the history", "action": "press",
       "target": { "role": "button", "description": "Show Sidebar" } },
 
