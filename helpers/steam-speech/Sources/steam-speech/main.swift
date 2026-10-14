@@ -20,6 +20,9 @@
 //              (either may end with a tab and the page it came from, for TurnOver's log)
 //   X          stop speaking      L <text>   a line for TurnOver's log
 //   T <text>   the answer to "status"
+//   R          Steam's menu is showing but nothing in Steam has the keyboard (Steam's own fault; VoiceOver meets
+//              it too). TurnOver switches to itself and back to Steam, unseen, which makes Steam give the menu the
+//              keys. This program can't do that itself; TurnOver decides, and only while Steam is in front.
 // It reads from standard input: "status", "restart-steam". When standard input closes, TurnOver has gone: it quits.
 //
 //   steam-speech [--no-big-picture] [--web-port 9223]
@@ -312,6 +315,7 @@ final class BigPictureReader {
     private var rescueTimer: Timer?
     private var lastRescue = Date.distantPast
     private var checking = false
+    private var rescuesThisTime = 0   // at most two Tabs while it stays stuck; reset once something has the keyboard
 
     private func checkKeyboard() {
         guard !checking, let reader, Date().timeIntervalSince(lastRescue) > 1.5,
@@ -331,13 +335,14 @@ final class BigPictureReader {
             guard let self else { return }
             gaveUp.cancel(); self.checking = false
             let anyFocused = answers.values.contains { $0.hasSuffix(" true") }
-            guard !anyFocused, answers[menu.title] == "visible false" else { return }
+            guard !anyFocused, answers[menu.title] == "visible false" else { self.rescuesThisTime = 0; return }
+            guard self.rescuesThisTime < 2 else { return }
+            self.rescuesThisTime += 1
             self.lastRescue = Date()
-            Out.log("Steam's menu is showing without the keyboard; giving it the keyboard")
-            menu.evaluate("window.focus(); document.hasFocus() ? 'focused' : 'not focused'") { value in
-                Out.log("menu after window.focus(): \(value ?? "?")")
-                if value == "focused" { menu.evaluate("window.__steamSpeakReport && window.__steamSpeakReport()") }
-            }
+            // window.focus() from the page doesn't move the keyboard (tried 14 Oct 2026: "not focused"), nor does a
+            // Tab (it lands in the page behind); Steam re-routes the keys when its window becomes active again.
+            Out.log("Steam's menu is showing without the keyboard; asking TurnOver to switch away and back (\(self.rescuesThisTime) of 2)")
+            Out.line("R")
         }
     }
 
