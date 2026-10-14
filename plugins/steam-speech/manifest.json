@@ -5,7 +5,7 @@
   "author": "TurnOver",
   "description": "Its program is open: github.com/TurnOver-For-Mac/turnover-plugins, helpers/steam-speech. Steam's Big Picture speaks through TurnOver: the item you are on, as you move with the arrows or a controller. Steam games built on Electron, started with a debugging port, speak their announcements too. Turn it off or on in the TurnOver menu, Preferences, Games.",
   "summary": "Steam's Big Picture, and Steam games built on Electron, speak through TurnOver.",
-  "apps": ["com.valvesoftware.steam"],
+  "apps": ["com.valvesoftware.steam", "com.valvesoftware.steam.helper"],
   "kind": "profile",
   "provides": "games",
   "minimumTurnOver": "2.0",
