@@ -20,13 +20,13 @@ agree to it. The full list is in [GUIDE.md](GUIDE.md), "What a plugin can and ca
 
 | Plugin | For | What it does |
 |---|---|---|
-| [Steam speech](plugins/steam-speech) | Steam | Switches on TurnOver's Steam reader: Big Picture and Steam's Electron games speak. |
+| [Steam speech](plugins/steam-speech) | Steam | Big Picture and Steam's Electron games speak. Its program is open too: [helpers/steam-speech](helpers/steam-speech). |
 | [Xcode](plugins/xcode) | Xcode | Says build and test results as they happen; keys to build, run, test and hear the status. |
 | [Calculator](plugins/calculator) | Calculator | An example of every kind of key: read, press, choose a menu item, send a key. |
 | [Bambu Studio](plugins/bambustudio-profile) | Bambu Studio | An example: names the home page's buttons, keys for a new or existing project. |
 
-Steam speech is the exception to "plain rules": it switches on a reader built into TurnOver, so its folder holds
-only the switch. Its install warning says what it changes in Steam.
+Steam speech is the one plugin with a program of its own. Its source is in [helpers/steam-speech](helpers/steam-speech),
+and TurnOver builds it from there; only TurnOver's own plugins may have one.
 
 ## Examples to learn from
 

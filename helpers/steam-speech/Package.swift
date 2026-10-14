@@ -1,0 +1,10 @@
+// swift-tools-version:5.9
+// Steam speech's program: reads Steam's Big Picture (and Steam games built on Electron) and hands TurnOver the words.
+// Open, MIT. TurnOver builds it from this source, signs it with TurnOver and starts it without TurnOver's permissions.
+import PackageDescription
+
+let package = Package(
+    name: "steam-speech",
+    platforms: [.macOS(.v14)],
+    targets: [.executableTarget(name: "steam-speech", path: "Sources/steam-speech")]
+)
