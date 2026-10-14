@@ -32,6 +32,13 @@
         "$ref": "#/$defs/match"
       }
     },
+    "hold": {
+      "type": "array",
+      "description": "Lists that take the keyboard but report nothing as the arrows move: TurnOver walks their rows itself.",
+      "items": {
+        "$ref": "#/$defs/hold"
+      }
+    },
     "view": {
       "type": "object",
       "description": "A whole app's shape: chat, media or panes (see the guide)."
@@ -119,7 +126,9 @@
             "childText",
             "parentText",
             "help",
-            "description"
+            "description",
+            "ancestorHelp",
+            "rowText"
           ]
         },
         "role": {
@@ -193,6 +202,23 @@
             "value",
             "text"
           ]
+        }
+      }
+    },
+    "hold": {
+      "type": "object",
+      "description": "A list TurnOver walks itself: when the focus lands on `focus`, TurnOver holds `items` (whose children are the rows); Up and Down move, Return and Space press the row.",
+      "required": [
+        "focus",
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "focus": {
+          "$ref": "#/$defs/match"
+        },
+        "items": {
+          "$ref": "#/$defs/match"
         }
       }
     }

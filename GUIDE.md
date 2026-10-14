@@ -139,9 +139,14 @@ general ones.
 ```
 
 - `name`: the name to speak, or
-- `nameFrom`: where to take it from: `"nextText"` (the nearest text after it), `"previousText"`,
+- `nameFrom`: where to take it from: `"nextText"` (the nearest text after it; if there is none beside it, the
+  nearest beside the element it sits in, up to six levels out), `"previousText"` (likewise, before it),
   `"childText"` (its own text), `"parentText"`, `"help"` (the tooltip's first sentence),
-  `"description"`.
+  `"description"`, `"ancestorHelp"` (the nearest tooltip on something it sits in), `"rowText"` (the whole row it
+  sits in, read as one).
+
+A title that is only a programming class name ("Avalonia.Controls.Grid") counts as no name: TurnOver doesn't read
+it, and `"unnamed": true` matches it.
 - `role` (optional): the role to speak instead of the element's own, such as `"button"` for a
   pressable image.
 
@@ -182,6 +187,17 @@ When the name comes from the text beside the element, TurnOver does not read tha
 
 Reads the element whenever its value changes while the application is in front.
 `read`: `"value"` (default) or `"text"`. `prefix`: spoken first.
+
+## hold
+
+```json
+{ "focus": { "identifier": "productsGrid" }, "items": { "identifier": "PART_RowsPresenter" } }
+```
+
+For a list that takes the keyboard but tells TurnOver nothing as the arrows move (no focus, selection or value
+news). When the focus lands on an element matching `focus`, TurnOver holds the one matching `items` and walks its
+rows (its children) with its own cursor: Up and Down move and read each row, Home and End go to the ends, Return and
+Space press the row (or its first button), Escape lets go.
 
 ## silence
 
