@@ -17,6 +17,7 @@
 //
 // Talking to TurnOver, one line each way. It writes to standard output:
 //   S <text>   say this          I <text>   stop what is being said, then say this
+//              (either may end with a tab and the page it came from, for TurnOver's log)
 //   X          stop speaking      L <text>   a line for TurnOver's log
 //   T <text>   the answer to "status"
 // It reads from standard input: "status", "restart-steam". When standard input closes, TurnOver has gone: it quits.
@@ -35,9 +36,10 @@ enum Out {
         let one = text.replacingOccurrences(of: "\r", with: " ").replacingOccurrences(of: "\n", with: " ")
         print(one.isEmpty ? kind : "\(kind) \(one)")
     }
-    static func say(_ text: String, interrupting: Bool = false) {
-        let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !t.isEmpty { line(interrupting ? "I" : "S", t) }
+    /// `from`: which page it came from, after a tab, for TurnOver's log ("Library\tMainMenu_uid2").
+    static func say(_ text: String, interrupting: Bool = false, from: String = "") {
+        let t = text.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "\t", with: " ")
+        if !t.isEmpty { line(interrupting ? "I" : "S", from.isEmpty ? t : t + "\t" + from.replacingOccurrences(of: "\t", with: " ")) }
     }
     static func log(_ text: String) { line("L", text) }
 }
@@ -212,6 +214,13 @@ final class DevToolsSession {
 
     func evaluate(_ expression: String) { send("Runtime.evaluate", ["expression": expression]) }
 
+    /// An expression's value (a string), on the main queue.
+    func evaluate(_ expression: String, then done: @escaping (String?) -> Void) {
+        send("Runtime.evaluate", ["expression": expression, "returnByValue": true]) { result in
+            done((result["result"] as? [String: Any])?["value"] as? String)
+        }
+    }
+
     private func died() {
         guard !closed else { return }
         closed = true
@@ -291,7 +300,45 @@ final class BigPictureReader {
         r.onReconciled = { [weak self] in self?.reconciled() }
         reader = r
         r.start()
+        rescueTimer = Timer.scheduledTimer(withTimeInterval: 0.75, repeats: true) { [weak self] _ in self?.checkKeyboard() }
         Out.log("watching 127.0.0.1:8080 for Big Picture")
+    }
+
+    // MARK: Steam's menu opening without the keyboard
+
+    /// Opened a second time, Steam's main menu could appear without the keyboard: no page had it, so the arrows went
+    /// nowhere until you switched apps and back (Oliver, 14 Oct 2026; recorded: MainMenu visible, no page focused).
+    /// While Big Picture is in front, if the menu is showing and no page has the keyboard, the menu is given it.
+    private var rescueTimer: Timer?
+    private var lastRescue = Date.distantPast
+    private var checking = false
+
+    private func checkKeyboard() {
+        guard !checking, let reader, Date().timeIntervalSince(lastRescue) > 1.5,
+              let front = NSWorkspace.shared.frontmostApplication, SteamInstall.isSteamProcess(front) else { return }
+        let pages = Array(reader.sessions.values)
+        guard let menu = pages.first(where: { $0.title.hasPrefix("MainMenu") }) else { return }
+        checking = true
+        var answers: [String: String] = [:]
+        let group = DispatchGroup()
+        for page in pages where !page.title.hasPrefix("notificationtoasts") {
+            group.enter()
+            page.evaluate("document.visibilityState + ' ' + document.hasFocus()") { value in answers[page.title] = value ?? "?"; group.leave() }
+        }
+        let gaveUp = DispatchWorkItem { [weak self] in self?.checking = false }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: gaveUp)
+        group.notify(queue: .main) { [weak self] in
+            guard let self else { return }
+            gaveUp.cancel(); self.checking = false
+            let anyFocused = answers.values.contains { $0.hasSuffix(" true") }
+            guard !anyFocused, answers[menu.title] == "visible false" else { return }
+            self.lastRescue = Date()
+            Out.log("Steam's menu is showing without the keyboard; giving it the keyboard")
+            menu.evaluate("window.focus(); document.hasFocus() ? 'focused' : 'not focused'") { value in
+                Out.log("menu after window.focus(): \(value ?? "?")")
+                if value == "focused" { menu.evaluate("window.__steamSpeakReport && window.__steamSpeakReport()") }
+            }
+        }
     }
 
     /// Steam is running and its port is not there: a Steam update replaced the client directory and the switch
@@ -343,7 +390,7 @@ final class BigPictureReader {
             let now = Date()
             if text == lastSpoken && now.timeIntervalSince(lastSpokenAt) < 0.6 { return }
             lastSpoken = text; lastSpokenAt = now
-            Out.say(text, interrupting: true)
+            Out.say(text, interrupting: true, from: session.title)
         }
     }
 }

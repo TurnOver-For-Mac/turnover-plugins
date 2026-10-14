@@ -7,8 +7,8 @@ enum Scripts {
     /// older observer; named for Steam Speak so it runs beside nothing else that hears the same events.
     static let bigPicture = #"""
     (() => {
-      if (window.__steamSpeakReader === 4) return 'already';
-      window.__steamSpeakReader = 4;
+      if (window.__steamSpeakReader === 5) return 'already';
+      window.__steamSpeakReader = 5;
       if (window.__steamSpeakStop) { try { window.__steamSpeakStop(); } catch (e) {} }
       const clean = s => (s || '').replace(/\s+/g, ' ').trim();
       const firstLine = s => (s || '').split('\n').map(x => x.trim()).filter(Boolean)[0] || '';
@@ -46,6 +46,12 @@ enum Scripts {
       // Big Picture moves Valve's own focus class; the desktop window (the library, Settings, the store) moves
       // real DOM focus instead, so where there is no gpfocus the focused element is read (8 Oct 2026).
       const report = () => {
+        // Only the page that has the keyboard speaks: with Steam's menu open, the page behind it kept reporting and
+        // cut the menu's items off (14 Oct 2026). Losing the keyboard still says focusGone, below.
+        if (!document.hasFocus()) {
+          if (last !== null) { last = null; if (hadGamepadFocus) window.__steamSpeak(JSON.stringify({ focusGone: true })); }
+          return;
+        }
         let el = document.querySelector('.gpfocus');
         if (el) hadGamepadFocus = true;
         else if (!hadGamepadFocus) { el = document.activeElement; if (el === document.body || el === document.documentElement) el = null; }
@@ -162,7 +168,7 @@ enum Scripts {
       window.addEventListener('focus', window.__steamSpeakReport);
       window.__steamSpeakStop = () => { focusObserver.disconnect(); liveObserver.disconnect(); document.removeEventListener('focusin', report, true); window.removeEventListener('keydown', onKey, true); window.removeEventListener('focus', window.__steamSpeakReport); };
       report();
-      return 'installed v4';
+      return 'installed v5';
     })()
     """#
 
