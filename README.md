@@ -58,9 +58,8 @@ doesn't match its signature.
 
 ## Making one
 
-Read [GUIDE.md](GUIDE.md). You can make a plugin by pointing in TurnOver (TurnOver Shift Slash), by hand, or with an
-AI (TurnOver menu, Plugins). Contributions to the library will open here; for now, send a plugin or a request to
-oliver.kennett@gmail.com.
+Read [GUIDE.md](GUIDE.md), then [CONTRIBUTING.md](CONTRIBUTING.md) to add it to the library. You can make a plugin by pointing in TurnOver (TurnOver Shift Slash), by hand, or with an
+AI (TurnOver menu, Plugins).
 
 ## Licence
 
