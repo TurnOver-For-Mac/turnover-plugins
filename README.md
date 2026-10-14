@@ -34,13 +34,16 @@ only the switch. Its install warning says what it changes in Steam.
 - **Xcode**: watching for news (build results), reading a status, pressing a button, choosing menu items.
 - **Bambu Studio**: naming unlabelled buttons from the text beside them.
 
-## Asking for a plugin
+## Plugins come from you; TurnOver supplies the parts
 
-If an app reads badly and there's no plugin for it, ask:
+TurnOver's core handles each kind of app once: how apps built with Apple's kits, Electron, Chromium, Catalyst or
+wxWidgets behave. Plugins do the rest for one app at a time. With the app in front, open the TurnOver menu,
+Plugins, Plugin library, and choose "No plugin for this app yet". TurnOver finds what the app is built with, then:
 
-- **From TurnOver:** with the app in front, open the TurnOver menu, Plugins, Plugin library, and choose "Ask for a
-  plugin". It sends how the app is built, never what is in it.
-- **Here:** [open a plugin request](../../issues/new?template=plugin-request.yml). This page is public.
+- **TurnOver has the parts:** make the plugin yourself (by hand or with an AI, from the same menu), or
+  [post it as wanted](../../issues/new?template=plugin-wanted.yml) for plugin makers to pick up.
+- **TurnOver hasn't got the parts yet** (Java, Qt, Flutter, .NET, Unity, or an app that tells the Mac almost
+  nothing): [ask for the parts](../../issues/new?template=parts-request.yml), or by email from the same menu.
 
 ## The library's own files
 

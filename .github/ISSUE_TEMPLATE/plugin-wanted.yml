@@ -1,0 +1,35 @@
+name: Plugin wanted
+description: An app TurnOver already has the parts for, waiting for someone to make its plugin.
+title: "Plugin wanted: "
+labels: ["plugin wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Plugins are made by people who use TurnOver. This board is where they find what's wanted. TurnOver fills it in
+        for you: with the app in front, TurnOver menu, Plugins, Plugin library, "No plugin for this app yet".
+        This page is public: don't paste anything private.
+  - type: input
+    id: app
+    attributes:
+      label: The app
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What goes wrong, or what you'd like
+      description: For example, "the toolbar's buttons have no names", "a key to hear the track's time".
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: How the app is built
+      description: Filled in by TurnOver (kinds of item and counts, never what's in them).
+      render: text
+  - type: dropdown
+    id: style
+    attributes:
+      label: Your keyboard style in TurnOver
+      options: ["Mac style (VoiceOver's keys)", "Windows style (NVDA's keys)", "Not sure"]

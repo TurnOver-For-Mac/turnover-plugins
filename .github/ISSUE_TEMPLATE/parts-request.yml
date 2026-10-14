@@ -1,0 +1,29 @@
+name: Parts request
+description: A kind of app TurnOver hasn't got the parts for yet (Java, Qt, Flutter, an app that draws its own window).
+title: "Parts for "
+labels: ["parts request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Plugins are built from TurnOver's parts. Some kinds of app need parts TurnOver doesn't have yet, and no plugin
+        can fix that on its own. TurnOver tells you when this is the case and fills this in: with the app in front,
+        TurnOver menu, Plugins, Plugin library, "No plugin for this app yet". This page is public.
+  - type: input
+    id: app
+    attributes:
+      label: The app
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you'd use it for, and what goes wrong
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: How the app is built
+      description: Filled in by TurnOver (what it's built with, kinds of item and counts, never what's in them).
+      render: text
