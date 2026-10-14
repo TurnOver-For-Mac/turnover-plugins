@@ -9,6 +9,8 @@ for something, use Send feedback in the TurnOver menu, or [open a request](../..
 - **Gesture control.** The trackpad drives TurnOver: VoiceOver's trackpad gestures in the Mac style, NVDA's touch
   gestures in the Windows style. Flick to move, double tap to activate, the two-finger rotor, read all, exploring by
   touch, and haptics you can feel, as much or as little as you like.
+- **Microsoft Outlook, without a plugin.** Up and Down stay in the message list (Outlook's reading pane no longer
+  pulls TurnOver away as each message loads).
 - **Your VoiceOver scripts, on keys.** AppleScripts written for VoiceOver ("tell application VoiceOver to output")
   run as they are with TurnOver speaking, and each can go on a key, as with VoiceOver's Keyboard Commander.
 
@@ -41,7 +43,6 @@ for something, use Send feedback in the TurnOver menu, or [open a request](../..
 
 These suit plugins, which anyone can make ([how](CONTRIBUTING.md)); some will come from TurnOver itself.
 
-- **Microsoft Outlook:** the buttons that appear on hover read before every message.
 - **ChatGPT and Codex:** the apps read cleanly, quick keys both ways.
 - **Microsoft Excel:** row and column announcements as you move.
 - **iPhone Mirroring.**
