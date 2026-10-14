@@ -1,0 +1,56 @@
+# What's coming to TurnOver
+
+TurnOver is in a closed beta. This is what's being worked on and what testers have asked for. What comes next is
+decided by TurnOver's developer: requests are weighed, not queued. No dates: things arrive when they're solid. To ask
+for something, use Send feedback in the TurnOver menu, or [open a request](../../issues/new/choose) here.
+
+## Next
+
+- **Gesture control.** The trackpad drives TurnOver: VoiceOver's trackpad gestures in the Mac style, NVDA's touch
+  gestures in the Windows style. Flick to move, double tap to activate, the two-finger rotor, read all, exploring by
+  touch, and haptics you can feel, as much or as little as you like.
+- **Your VoiceOver scripts, on keys.** AppleScripts written for VoiceOver ("tell application VoiceOver to output")
+  run as they are with TurnOver speaking, and each can go on a key, as with VoiceOver's Keyboard Commander.
+
+## Soon
+
+- **A settings window.** Like System Settings: sections down the side, ordinary controls, read by TurnOver itself.
+  The TurnOver menu stays as the quick way in.
+- **A shortcuts manager.** Every command by category with its keys; add, change or remove keys; clashes with
+  VoiceOver's, NVDA's or a plugin's keys pointed out.
+- **Voices.** A tidy list (the voices for your languages, best quality first), and changing voice, rate and pitch on
+  the fly with VoiceOver's or NVDA's own keys.
+- **Sounds one by one.** Each of TurnOver's sounds on or off, or your own; positional sound with an off switch.
+- **The rotor in text:** moving by formatting (bold, italic), sentence, line and paragraph.
+- **Tables in TextEdit:** NVDA's keys for moving by cell.
+- **Finder's icon view:** each item's position ("3 of 12").
+- **Safari:** landing on the page where VoiceOver does.
+
+## Later, asked for
+
+- **Word:** arrows inside table cells with several lines.
+- **Google Docs, Sheets and Slides:** the Windows style's cursor keys everywhere in them.
+- **Image descriptions** on more web pages.
+- **Arabic typing** read back in every browser and editor.
+- **NVDA's** mouse tracking, progress bar beeps, review modes, setting table headers by hand, maths, annotation
+  details and magnifier.
+- **VoiceOver's** interactive tutorial, caption and braille panels, and the keypad's last keys.
+- **Steam's Windows games** under CrossOver, in the Steam speech plugin.
+
+## Plugins asked for
+
+These suit plugins, which anyone can make ([how](CONTRIBUTING.md)); some will come from TurnOver itself.
+
+- **Microsoft Outlook:** the buttons that appear on hover read before every message.
+- **ChatGPT and Codex:** the apps read cleanly, quick keys both ways.
+- **Microsoft Excel:** row and column announcements as you move.
+- **iPhone Mirroring.**
+- **Music, TV and Podcasts:** more beyond what TurnOver reads now.
+
+More: [plugins wanted](../../issues?q=label%3A%22plugin+wanted%22). Parts TurnOver needs for kinds of app it can't
+read yet (Java, Qt, Flutter and others): [parts requests](../../issues?q=label%3A%22parts+request%22).
+
+## In build 19, out this week
+
+- The plugin library; Steam speech; Xcode; making plugins with an AI that can try the app; tables in
+  TextEdit; NVDA's browse mode keys in full; system dialogs left open are said and easy to reach.

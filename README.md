@@ -4,6 +4,8 @@ Plugins for [TurnOver](https://doll-eye.github.io/turnover-updates/), the screen
 the plugins in TurnOver's plugin library (TurnOver menu, Plugins, Plugin library), in full, so anyone can read
 exactly what each one does before installing it.
 
+What's coming to TurnOver, and what's been asked for: [ROADMAP.md](ROADMAP.md).
+
 ## What a plugin is
 
 A folder with two plain text files:
