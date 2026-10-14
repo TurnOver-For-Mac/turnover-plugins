@@ -22,10 +22,25 @@ agree to it. The full list is in [GUIDE.md](GUIDE.md), "What a plugin can and ca
 |---|---|---|
 | [Steam speech](plugins/steam-speech) | Steam | Switches on TurnOver's Steam reader: Big Picture and Steam's Electron games speak. |
 | [Xcode](plugins/xcode) | Xcode | Says build and test results as they happen; keys to build, run, test and hear the status. |
+| [Calculator](plugins/calculator) | Calculator | An example of every kind of key: read, press, choose a menu item, send a key. |
 | [Bambu Studio](plugins/bambustudio-profile) | Bambu Studio | An example: names the home page's buttons, keys for a new or existing project. |
 
 Steam speech is the exception to "plain rules": it switches on a reader built into TurnOver, so its folder holds
 only the switch. Its install warning says what it changes in Steam.
+
+## Examples to learn from
+
+- **Calculator**: each kind of key, with a comment saying what each line does.
+- **Xcode**: watching for news (build results), reading a status, pressing a button, choosing menu items.
+- **Bambu Studio**: naming unlabelled buttons from the text beside them.
+
+## Asking for a plugin
+
+If an app reads badly and there's no plugin for it, ask:
+
+- **From TurnOver:** with the app in front, open the TurnOver menu, Plugins, Plugin library, and choose "Ask for a
+  plugin". It sends how the app is built, never what is in it.
+- **Here:** [open a plugin request](../../issues/new?template=plugin-request.yml). This page is public.
 
 ## The library's own files
 

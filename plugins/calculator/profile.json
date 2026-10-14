@@ -1,0 +1,28 @@
+{
+  // Calculator in macOS 26, recorded 14 Oct 2026. Every key below is TurnOver Control Shift and a letter, which
+  // nothing else uses in Calculator; the letter also runs it from the plugin layer (Command Control Comma, P).
+  "keys": [
+    // "read": says an element's text. Calculator's display is a piece of text described as "Edit field".
+    { "key": "turnover+control+shift+r", "letter": "r", "description": "Read the result", "action": "read",
+      "target": { "description": "Edit field" } },
+
+    // "menu": chooses a menu item by its path, without opening the menu. "say" is spoken after it.
+    { "key": "turnover+control+shift+c", "letter": "c", "description": "Copy the result", "action": "menu",
+      "menu": ["Edit", "Copy"], "say": "Copied" },
+    { "key": "turnover+control+shift+b", "letter": "b", "description": "Basic calculator", "action": "menu",
+      "menu": ["View", "Basic"], "say": "Basic" },
+    { "key": "turnover+control+shift+s", "letter": "s", "description": "Scientific calculator", "action": "menu",
+      "menu": ["View", "Scientific"], "say": "Scientific" },
+
+    // "press": presses a button. Matched by its identifier, which stays the same in every language.
+    { "key": "turnover+control+shift+a", "letter": "a", "description": "All clear", "action": "press",
+      "target": { "identifier": "AllClear" }, "say": "Cleared" },
+    { "key": "turnover+control+shift+h", "letter": "h", "description": "Show or hide the history", "action": "press",
+      "target": { "role": "button", "description": "Show Sidebar" } },
+
+    // "keys": sends a key combination to the app. TurnOver asks twice before installing a plugin that sends keys,
+    // because a key can do anything the app's own shortcut does. Here: Escape, Calculator's own "clear".
+    { "key": "turnover+control+shift+e", "letter": "e", "description": "Clear the entry", "action": "keys",
+      "keys": "escape" }
+  ]
+}

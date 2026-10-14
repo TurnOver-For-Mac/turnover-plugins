@@ -1,0 +1,30 @@
+name: Ask for a plugin
+description: An app that TurnOver reads badly, or a job a plugin could make quicker.
+title: "Plugin request: "
+labels: ["plugin request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. You can also ask from inside TurnOver: open the TurnOver menu, Plugins, Plugin library, and choose
+        "Ask for a plugin" with the app in front. That sends how the app is built (never what is in it), which helps
+        most. Please don't paste anything private here: this page is public.
+  - type: input
+    id: app
+    attributes:
+      label: The app
+      description: Its name, and where it comes from (the App Store, a website).
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What goes wrong, or what you'd like
+      description: For example, "the buttons on the toolbar have no names", "I'd like a key to hear the track's time".
+    validations:
+      required: true
+  - type: dropdown
+    id: style
+    attributes:
+      label: Your keyboard style in TurnOver
+      options: ["Mac style (VoiceOver's keys)", "Windows style (NVDA's keys)", "Not sure"]
