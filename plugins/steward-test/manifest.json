@@ -1,1 +1,8 @@
-{"id": "steward-test", "name": "Steward test", "version": "0.1", "apps": ["com.apple.TextEdit"]}
+{
+  "id": "steward-test", "name": "Steward test", "version": "0.1", "author": "Test",
+  "description": "A test of the library's automatic checks; never merged.",
+  "summary": "A test of the library's automatic checks.",
+  "apps": ["com.apple.TextEdit"], "kind": "profile",
+  "contact": "oliver.kennett@gmail.com", "privacy": "Reads nothing.", "license": "MIT", "abilities": [],
+  "changes": [{ "version": "0.1", "notes": "Test." }]
+}
