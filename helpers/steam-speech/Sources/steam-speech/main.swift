@@ -216,6 +216,11 @@ final class DevToolsSession {
     func ping() { task.sendPing { [weak self] error in if error != nil { self?.died() } } }
 
     func evaluate(_ expression: String) { send("Runtime.evaluate", ["expression": expression]) }
+    /// A key pressed in this page, down and up, whatever the Mac's keyboard focus (Input.dispatchKeyEvent).
+    func key(_ key: String, vk: Int) {
+        send("Input.dispatchKeyEvent", ["type": "rawKeyDown", "key": key, "code": key, "windowsVirtualKeyCode": vk])
+        send("Input.dispatchKeyEvent", ["type": "keyUp", "key": key, "code": key, "windowsVirtualKeyCode": vk])
+    }
 
     /// An expression's value (a string), on the main queue.
     func evaluate(_ expression: String, then done: @escaping (String?) -> Void) {
@@ -316,6 +321,16 @@ final class BigPictureReader {
     private var lastRescue = Date.distantPast
     private var checking = false
     private var rescuesThisTime = 0   // at most two Tabs while it stays stuck; reset once something has the keyboard
+
+    /// A key for the main menu, from TurnOver ("key ArrowDown 40"): the menu opens without the Mac's keyboard
+    /// (Escape in Big Picture), and no switching gives it one; keys put straight into the menu's page move its
+    /// highlight and choose (found 15 Oct 2026). Nothing if no menu page is there.
+    func forwardKey(_ key: String, vk: Int) {
+        guard let reader, let menu = reader.sessions.values.first(where: { $0.title.hasPrefix("MainMenu") }) else {
+            Out.log("key \(key) for the menu, but no menu page"); return
+        }
+        menu.key(key, vk: vk)
+    }
 
     private func checkKeyboard() {
         guard !checking, let reader, Date().timeIntervalSince(lastRescue) > 1.5,
@@ -574,6 +589,9 @@ FileHandle.standardInput.readabilityHandler = { h in
             switch line {
             case "status": Out.line("T", [bigPicture?.status ?? "Not reading Big Picture.", web.portIsUp ? "A web game is connected on port \(webPort)." : ""].filter { !$0.isEmpty }.joined(separator: " "))
             case "restart-steam": SteamRestart.run()
+            case let l where l.hasPrefix("key "):
+                let parts = l.split(separator: " ")
+                if parts.count == 3, let vk = Int(parts[2]) { bigPicture?.forwardKey(String(parts[1]), vk: vk) }
             case "": break
             default: Out.log("unknown command: \(line.prefix(40))")
             }
