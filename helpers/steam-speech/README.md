@@ -1,6 +1,6 @@
-# Steam speech's program
+# The Steam program
 
-The whole of what the [Steam speech plugin](../../plugins/steam-speech) does is here, in
+The whole of what TurnOver's Steam support does outside TurnOver itself is here, in
 [Sources/steam-speech](Sources/steam-speech): about 600 lines of Swift and the two small scripts it puts in Steam's
 pages ([Scripts.swift](Sources/steam-speech/Scripts.swift)). The top of [main.swift](Sources/steam-speech/main.swift)
 says what it does and what it can't.

@@ -42,7 +42,7 @@ my-plugin/
   every older format for good; a plugin in a newer format than the TurnOver reading it is refused with a reason.
 - `minimumTurnOver` (optional): the oldest TurnOver the plugin works with.
 - `provides` (official plugins only): a feature built into TurnOver that installing the plugin switches on.
-  Today only `"games"` (Steam speech). It does nothing in a plugin that isn't the library's official one.
+  Today only `"games"`, and it now does nothing: TurnOver works with Steam on its own, no plugin needed.
 
 The listing (needed to be in the plugin library; a plugin without it still installs on your own Mac):
 - `summary`: one line (120 characters at most), spoken at install and in the library.
