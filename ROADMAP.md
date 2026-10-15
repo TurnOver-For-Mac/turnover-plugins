@@ -37,7 +37,7 @@ for something, use Send feedback in the TurnOver menu, or [open a request](../..
 - **NVDA's** mouse tracking, progress bar beeps, review modes, setting table headers by hand, maths, annotation
   details and magnifier.
 - **VoiceOver's** interactive tutorial, caption and braille panels, and the keypad's last keys.
-- **Steam's Windows games** under CrossOver, in the Steam speech plugin.
+- **Steam's Windows games** under CrossOver, in TurnOver's Steam support.
 
 ## Plugins asked for
 
@@ -53,5 +53,5 @@ read yet (Java, Qt, Flutter and others): [parts requests](../../issues?q=label%3
 
 ## In build 19, out this week
 
-- The plugin library; Steam speech; Xcode; making plugins with an AI that can try the app; tables in
+- The plugin library; TurnOver works with Steam; Xcode; making plugins with an AI that can try the app; tables in
   TextEdit; NVDA's browse mode keys in full; system dialogs left open are said and easy to reach.
