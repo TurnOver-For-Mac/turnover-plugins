@@ -266,7 +266,7 @@ enum Scripts {
         else for (var j = 0; j < m.addedNodes.length; j++) speak(m.addedNodes[j].textContent); } })
         .observe(document.documentElement, {subtree: true, childList: true, characterData: true});
       document.addEventListener('focusin', function(e){ var el = e.target; if (!el || el === document.body) return;
-        var name = el.getAttribute('aria-label') || (el.labels && el.labels[0] && el.labels[0].textContent) || el.textContent || el.value || '';
+        var name = el.getAttribute('aria-label') || (el.labels && el.labels[0] && el.labels[0].textContent) || el.textContent || el.getAttribute('placeholder') || (el.type === 'password' ? '' : el.value) || '';
         var role = el.getAttribute('role') || el.tagName.toLowerCase();
         speak(name.trim() + (role ? ', ' + role : '')); }, true);
       return 'installed';

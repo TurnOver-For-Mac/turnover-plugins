@@ -302,7 +302,7 @@ final class BigPictureReader {
                                attach: { $0.type == "page" && $0.title != "SharedJSContext" },
                                // Steam's own endpoint always lists SharedJSContext at steamloopback.host; anything
                                // else on 8080 is a stranger (a dev server) and must never get our script.
-                               gate: { targets in targets.contains { ($0.url ?? "").contains("steamloopback.host") } },
+                               gate: { targets in targets.contains { URL(string: $0.url ?? "")?.host == "steamloopback.host" } },
                                every: 2.0) { [weak self] payload, session in self?.heard(payload, from: session) }
         r.onPortDown = { [weak self] in self?.portDown() }
         r.onReconciled = { [weak self] in self?.reconciled() }
@@ -571,8 +571,10 @@ let webPort = args.firstIndex(of: "--web-port").flatMap { args.indices.contains(
 
 var bigPicture: BigPictureReader?
 if !args.contains("--no-big-picture") { bigPicture = BigPictureReader(); bigPicture?.start() }
+// Electron games load their own files (file://, app://), never http: a browser or an Electron app started with the
+// same debugging port would otherwise get the script in every tab, and its pages read aloud (16 Oct 2026).
 let web = DevToolsReader(port: webPort, name: "web", binding: "speechBridge", script: Scripts.liveRegions,
-                         attach: { $0.type == "page" }, gate: { _ in true }, every: 2.0) { payload, _ in Out.say(payload) }
+                         attach: { $0.type == "page" && !($0.url ?? "").lowercased().hasPrefix("http") }, gate: { _ in true }, every: 2.0) { payload, _ in Out.say(payload) }
 web.start()
 Out.log("started (Big Picture \(bigPicture == nil ? "off" : "on"), web games on port \(webPort))")
 
