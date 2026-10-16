@@ -7,8 +7,8 @@ enum Scripts {
     /// older observer; named for Steam Speak so it runs beside nothing else that hears the same events.
     static let bigPicture = #"""
     (() => {
-      if (window.__steamSpeakReader === 8) return 'already';
-      window.__steamSpeakReader = 8;
+      if (window.__steamSpeakReader === 11) return 'already';
+      window.__steamSpeakReader = 11;
       if (window.__steamSpeakStop) { try { window.__steamSpeakStop(); } catch (e) {} }
       const clean = s => (s || '').replace(/\s+/g, ' ').trim();
       const firstLine = s => (s || '').split('\n').map(x => x.trim()).filter(Boolean)[0] || '';
@@ -36,11 +36,26 @@ enum Scripts {
         }
         return '';
       };
+      const cap = s => s.length > 140 ? s.slice(0, 140).replace(/\s+\S*$/, '') + '…' : s;
       const blurb = (el, nm) => {
         const all = clean(el.innerText || '');
-        if (!all || all.length <= nm.length + 12) return '';
-        const rest = clean(all.replace(nm, ''));
-        return rest.length > 140 ? rest.slice(0, 140).replace(/\s+\S*$/, '') + '…' : rest;
+        if (all && all.length > nm.length + 12) return cap(clean(all.replace(nm, '')));
+        // A note beside a button, not focusable itself (a game page's "UPDATE FAILED Not enough free disk space"
+        // next to Resume; "LAST PLAYED" and "PLAY TIME" next to Play): the next sibling's text, after the pause
+        // (Oliver, 16 Oct 2026: Resume instead of Play, and no word of why).
+        const nx = el.nextElementSibling;
+        if (nx && !/Focusable/.test(nx.className || '')) {
+          const t = clean(textBefore(nx)); if (t && t !== nm) return cap(t);
+        }
+        return '';
+      };
+      // The text of a container up to its first focusable thing (the note stops where the next control starts).
+      const textBefore = root => {
+        let out = '';
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+          acceptNode: n => n.nodeType === 1 ? (/Focusable/.test(n.className || '') || /^(BUTTON|A|INPUT)$/.test(n.tagName) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) : NodeFilter.FILTER_ACCEPT });
+        let n; while ((n = walker.nextNode())) { if (n.nodeType === 1) break; out += ' ' + n.data; }
+        return out;
       };
       const role = el => el.getAttribute('role') || (el.tagName === 'BUTTON' ? 'button' : el.tagName === 'INPUT' ? (el.type || 'input') : '');
       const state = el => {
@@ -227,7 +242,7 @@ enum Scripts {
       const stopBefore = window.__steamSpeakStop;
       window.__steamSpeakStop = () => { stopBefore(); stateObserver.disconnect(); };
       report();
-      return 'installed v8';
+      return 'installed v11';
     })()
     """#
 
