@@ -7,8 +7,8 @@ enum Scripts {
     /// older observer; named for Steam Speak so it runs beside nothing else that hears the same events.
     static let bigPicture = #"""
     (() => {
-      if (window.__steamSpeakReader === 5) return 'already';
-      window.__steamSpeakReader = 5;
+      if (window.__steamSpeakReader === 6) return 'already';
+      window.__steamSpeakReader = 6;
       if (window.__steamSpeakStop) { try { window.__steamSpeakStop(); } catch (e) {} }
       const clean = s => (s || '').replace(/\s+/g, ' ').trim();
       const firstLine = s => (s || '').split('\n').map(x => x.trim()).filter(Boolean)[0] || '';
@@ -24,6 +24,16 @@ enum Scripts {
         const own = clean(firstLine(el.innerText || el.textContent));
         if (own) return own.length > 90 ? own.slice(0, 90).replace(/\s+\S*$/, '') : own;
         const img = el.querySelector('img[alt]'); if (img && img.alt) return clean(img.alt);
+        if (BOX.test(el.getAttribute('role') || '') || (el.tagName === 'INPUT' && /^(checkbox|radio)$/.test(el.type))) return rowText(el);
+        return '';
+      };
+      // A box with no words of its own takes its row's (Add Non-Steam Game: the box, the program and its path are
+      // three cells of one row, 16 Oct 2026): the nearest ancestor with a short text.
+      const BOX = /^(checkbox|radio|switch)$/;
+      const rowText = el => {
+        for (let p = el.parentElement, i = 0; p && p !== document.body && i < 5; p = p.parentElement, i++) {
+          const t = clean(p.innerText || ''); if (t) return t.length > 160 ? t.slice(0, 160).replace(/\s+\S*$/, '') : t;
+        }
         return '';
       };
       const blurb = (el, nm) => {
@@ -93,14 +103,30 @@ enum Scripts {
         return null;
       };
       const visible = el => { const r = el.getBoundingClientRect(); if (!r.width && !r.height) return false; const cs = getComputedStyle(el); return cs.visibility !== 'hidden' && cs.display !== 'none'; };
+      // A row that holds a box with no words of its own (a list of programs to tick) is one item, the box's: its
+      // text is the row's, Return ticks the box. The row is the box's nearest ancestor with a short text.
+      const rowOf = box => {
+        if (name(box) !== rowText(box)) return null;
+        for (let p = box.parentElement, i = 0; p && p !== document.body && i < 5; p = p.parentElement, i++) {
+          const t = clean(p.innerText || ''); if (t) return p;
+        }
+        return null;
+      };
       const items = () => {
-        const out = [], seen = new Set();
+        const out = [], seen = new Set(), rows = new Map();
+        for (const box of document.querySelectorAll('[role="checkbox"],[role="radio"],[role="switch"],input[type="checkbox"],input[type="radio"]')) {
+          if (!visible(box)) continue;
+          const row = rowOf(box); if (row && !rows.has(row)) rows.set(row, box);
+        }
+        const rowAbove = el => { for (let p = el, i = 0; p && i < 6; p = p.parentElement, i++) { if (rows.has(p)) return p; } return null; };
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         let n;
         while ((n = walker.nextNode())) {
           const t = clean(n.data); if (!t) continue;
           const el = n.parentElement; if (!el || el.closest('script,style,noscript,[aria-hidden="true"]')) continue;
           if (!visible(el)) continue;
+          const row = rowAbove(el);
+          if (row) { if (seen.has(row)) continue; seen.add(row); const box = rows.get(row); seen.add(box); out.push({ el: row, control: true, text: rowText(box), box }); continue; }
           const c = clickableOf(el);
           const key = c || el; if (seen.has(key)) continue; seen.add(key);
           let nm = t;
@@ -116,12 +142,13 @@ enum Scripts {
       let cursor = null;
       const roleOf = it => {
         if (!it.control) return '';
+        if (it.box) return it.box.getAttribute('role') || it.box.type;
         const el = it.el, r = el.getAttribute('role') || '';
         if (r) return r; if (el.tagName === 'A') return 'link'; if (el.tagName === 'INPUT') return el.type === 'text' || !el.type ? 'text field' : el.type; if (el.tagName === 'SELECT') return 'pop-up';
         return 'button';
       };
       const stateOf = it => {
-        const el = it.el, s = [];
+        const el = it.box || it.el, s = [];
         if (el.getAttribute('aria-selected') === 'true' || /\b(selected|active|Selected|Active)\b/.test(el.className && el.className.toString ? el.className.toString() : '')) s.push('selected');
         const st = state(el); if (st) s.push(st);
         return s.join(', ');
@@ -134,13 +161,14 @@ enum Scripts {
         if (edge === 'first') i = 0; else if (edge === 'last') i = list.length - 1;
         else if (i < 0) i = step > 0 ? 0 : list.length - 1;
         else { i += step; if (i < 0 || i >= list.length) { window.__steamSpeak(JSON.stringify({ name: (i < 0 ? 'top' : 'bottom'), role: '', state: '' })); i = Math.max(0, Math.min(list.length - 1, i)); } }
-        cursor = list[i].el;
+        cursor = list[i].el; cursorBox = list[i].box || null;
         try { cursor.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
         say(list[i]);
       };
+      let cursorBox = null;
       const press = () => {
         if (!cursor) return;
-        const el = clickableOf(cursor) || cursor;
+        const el = cursorBox || clickableOf(cursor) || cursor;
         for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) {
           try { el.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, view: window })); } catch (e) {}
         }
@@ -168,7 +196,7 @@ enum Scripts {
       window.addEventListener('focus', window.__steamSpeakReport);
       window.__steamSpeakStop = () => { focusObserver.disconnect(); liveObserver.disconnect(); document.removeEventListener('focusin', report, true); window.removeEventListener('keydown', onKey, true); window.removeEventListener('focus', window.__steamSpeakReport); };
       report();
-      return 'installed v5';
+      return 'installed v6';
     })()
     """#
 
