@@ -4,6 +4,11 @@ TurnOver is in a closed beta. This is what's being worked on and what testers ha
 decided by TurnOver's developer: requests are weighed, not queued. No dates: things arrive when they're solid. To ask
 for something, use Send feedback in the TurnOver menu, or [open a request](../../issues/new/choose) here.
 
+From build 19 there are two TurnOvers from the same code: **TurnOver Beta**, the wide, experimental one testers
+have (plugins, the Windows style, everything), and **TurnOver Commercial**, a smaller, polished reader for a set
+list of apps with VoiceOver doing the rest, being finalised for sale. Beta development slows while Commercial is
+finished; updates and experiments still come, and testers choose which to run.
+
 ## Next
 
 - **Gesture control.** The trackpad drives TurnOver: VoiceOver's trackpad gestures in the Mac style, NVDA's touch
@@ -51,7 +56,7 @@ These suit plugins, which anyone can make ([how](CONTRIBUTING.md)); some will co
 More: [plugins wanted](../../issues?q=label%3A%22plugin+wanted%22). Parts TurnOver needs for kinds of app it can't
 read yet (Java, Qt, Flutter and others): [parts requests](../../issues?q=label%3A%22parts+request%22).
 
-## In build 19, out this week
+## In build 19, out now
 
 - The plugin library; TurnOver works with Steam; Xcode; making plugins with an AI that can try the app; tables in
   TextEdit; NVDA's browse mode keys in full; system dialogs left open are said and easy to reach.
