@@ -7,8 +7,8 @@ enum Scripts {
     /// older observer; named for Steam Speak so it runs beside nothing else that hears the same events.
     static let bigPicture = #"""
     (() => {
-      if (window.__steamSpeakReader === 7) return 'already';
-      window.__steamSpeakReader = 7;
+      if (window.__steamSpeakReader === 8) return 'already';
+      window.__steamSpeakReader = 8;
       if (window.__steamSpeakStop) { try { window.__steamSpeakStop(); } catch (e) {} }
       const clean = s => (s || '').replace(/\s+/g, ' ').trim();
       const firstLine = s => (s || '').split('\n').map(x => x.trim()).filter(Boolean)[0] || '';
@@ -75,6 +75,9 @@ enum Scripts {
         }
         if (el === last) return;
         last = el;
+        // The desktop window: Tab moved the real focus, so the cursor goes with it and Return presses what has the
+        // focus (Oliver, 16 Oct 2026: Tab to "Add Selected Programs", Return, and the cursor's row was ticked instead).
+        if (!hadGamepadFocus) syncCursor(el);
         const nm = name(el);
         if (!nm && !role(el)) {
           window.__steamSpeak(JSON.stringify({ skipped: true, tag: el.tagName, cls: (el.className || '').toString().slice(0, 90),
@@ -170,6 +173,10 @@ enum Scripts {
         say(list[i]);
       };
       let cursorBox = null;
+      const syncCursor = el => {
+        if (BOX.test(el.getAttribute('role') || '') || (el.tagName === 'INPUT' && /^(checkbox|radio)$/.test(el.type))) { cursor = rowOf(el) || el; cursorBox = el; }
+        else { cursor = el; cursorBox = null; }
+      };
       const press = () => {
         if (!cursor) return;
         const el = cursorBox || clickableOf(cursor) || cursor;
@@ -220,7 +227,7 @@ enum Scripts {
       const stopBefore = window.__steamSpeakStop;
       window.__steamSpeakStop = () => { stopBefore(); stateObserver.disconnect(); };
       report();
-      return 'installed v7';
+      return 'installed v8';
     })()
     """#
 
