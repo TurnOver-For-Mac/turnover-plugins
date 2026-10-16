@@ -7,8 +7,8 @@ enum Scripts {
     /// older observer; named for Steam Speak so it runs beside nothing else that hears the same events.
     static let bigPicture = #"""
     (() => {
-      if (window.__steamSpeakReader === 6) return 'already';
-      window.__steamSpeakReader = 6;
+      if (window.__steamSpeakReader === 7) return 'already';
+      window.__steamSpeakReader = 7;
       if (window.__steamSpeakStop) { try { window.__steamSpeakStop(); } catch (e) {} }
       const clean = s => (s || '').replace(/\s+/g, ' ').trim();
       const firstLine = s => (s || '').split('\n').map(x => x.trim()).filter(Boolean)[0] || '';
@@ -55,10 +55,14 @@ enum Scripts {
       let last = null, hadGamepadFocus = false;
       // Big Picture moves Valve's own focus class; the desktop window (the library, Settings, the store) moves
       // real DOM focus instead, so where there is no gpfocus the focused element is read (8 Oct 2026).
+      // Steam's own menus (the main menu, Quick Access) are pop-up pages that a controller moves through without the
+      // Mac's keyboard ever being theirs: they speak whether or not they have it (Oliver, 16 Oct 2026: the
+      // controller's Home, Settings and Power menu went silent after its first item).
+      const POPUP = /^(MainMenu|QuickAccess)/.test(document.title || '');
       const report = () => {
         // Only the page that has the keyboard speaks: with Steam's menu open, the page behind it kept reporting and
         // cut the menu's items off (14 Oct 2026). Losing the keyboard still says focusGone, below.
-        if (!document.hasFocus()) {
+        if (!document.hasFocus() && !POPUP) {
           if (last !== null) { last = null; if (hadGamepadFocus) window.__steamSpeak(JSON.stringify({ focusGone: true })); }
           return;
         }
@@ -195,8 +199,28 @@ enum Scripts {
       window.__steamSpeakReport = () => { last = null; report(); };
       window.addEventListener('focus', window.__steamSpeakReport);
       window.__steamSpeakStop = () => { focusObserver.disconnect(); liveObserver.disconnect(); document.removeEventListener('focusin', report, true); window.removeEventListener('keydown', onKey, true); window.removeEventListener('focus', window.__steamSpeakReport); };
+      // A box's state said as it switches, not only when you come back to it (Oliver, 16 Oct 2026: Space on a
+      // program in Add a Non-Steam Game ticked it silently): aria-checked and aria-pressed changing on the item
+      // under the cursor or the focus.
+      let lastStateAt = 0, lastStateWord = '';
+      const stateObserver = new MutationObserver(muts => {
+        for (const m of muts) {
+          const t = m.target; if (!t || t.nodeType !== 1) continue;
+          const mine = t === cursorBox || t === cursor || t === last || (last && last.contains && last.contains(t)) || (cursor && cursor.contains && cursor.contains(t));
+          if (!mine) continue;
+          const v = t.getAttribute(m.attributeName); if (v === m.oldValue) continue;
+          const word = v === 'true' ? 'on' : v === 'false' ? 'off' : v === 'mixed' ? 'mixed' : '';
+          if (!word) continue;
+          const now = Date.now(); if (word === lastStateWord && now - lastStateAt < 300) continue;
+          lastStateWord = word; lastStateAt = now;
+          window.__steamSpeak(JSON.stringify({ name: word, role: '', state: '' }));
+        }
+      });
+      stateObserver.observe(document.documentElement, { attributes: true, attributeOldValue: true, attributeFilter: ['aria-checked', 'aria-pressed'], subtree: true });
+      const stopBefore = window.__steamSpeakStop;
+      window.__steamSpeakStop = () => { stopBefore(); stateObserver.disconnect(); };
       report();
-      return 'installed v6';
+      return 'installed v7';
     })()
     """#
 
