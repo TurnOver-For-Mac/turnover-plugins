@@ -41,6 +41,10 @@ guard let createList = sym("MTDeviceCreateList", (@convention(c) () -> Unmanaged
 }
 
 let recogniser = Recogniser()
+/// A double-tap carries where it was: "G double-tap 2 0.512 0.930".
+func emit(_ g: Gesture) {
+    if case .doubleTap = g { out(g.line + String(format: " %.3f %.3f", recogniser.lastTapAt.0, recogniser.lastTapAt.1)) } else { out(g.line) }
+}
 // The contact layout the community has used for years: 96 bytes each; identifier at 16, state at 20, normalised
 // position at 32 and 36. States 3 to 5 are a finger making, holding and breaking contact.
 let contactSize = 96
@@ -57,7 +61,7 @@ let frameCallback: Callback = { _, data, n, timestamp, _ in
         }
     }
     // One clock for frames and the tap timer (the frame's own timestamp is the device's).
-    DispatchQueue.main.async { for g in recogniser.frame(fingers, at: ProcessInfo.processInfo.systemUptime) { out(g.line) } }
+    DispatchQueue.main.async { for g in recogniser.frame(fingers, at: ProcessInfo.processInfo.systemUptime) { emit(g) } }
     return 0
 }
 let devices = (createList()?.takeRetainedValue() as? [AnyObject]) ?? []
@@ -70,7 +74,7 @@ for d in devices {
 out("L reading \(devices.count) trackpad\(devices.count == 1 ? "" : "s")")
 // A tap is only known once no second tap can follow: look for those every 50 ms.
 Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { _ in
-    for g in recogniser.flushTaps(at: ProcessInfo.processInfo.systemUptime) { out(g.line) }
+    for g in recogniser.flushTaps(at: ProcessInfo.processInfo.systemUptime) { emit(g) }
 }
 
 // MARK: - Haptics

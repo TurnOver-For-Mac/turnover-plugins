@@ -50,6 +50,9 @@ public final class Recogniser {
     private var scrubDir = 0, scrubTurnsSeen = 0, scrubExtreme: Float = 0
     // Taps waiting to see if another follows.
     private var pendingTaps = 0, pendingFingers = 0, pendingSince = 0.0
+    /// Where the last tap was (the fingers' centre, 0 to 1 across and from the bottom): VoiceOver's two-finger
+    /// double-taps mean different things near the top, bottom, left and right of the trackpad.
+    public private(set) var lastTapAt: (Float, Float) = (0.5, 0.5)
 
     public init() {}
 
@@ -130,6 +133,7 @@ public final class Recogniser {
         let dx = b.0 - a.0, dy = b.1 - a.1
         let dist = hypot(dx, dy)
         if duration < tapTime, dist < tapMove {
+            lastTapAt = b
             if pendingTaps > 0, pendingFingers == maxFingers, startTime - pendingSince < multiTapGap {
                 pendingTaps += 1
             } else {
