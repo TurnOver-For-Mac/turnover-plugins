@@ -33,9 +33,10 @@ public enum Gesture: Equatable {
 
 public final class Recogniser {
     // Thresholds, measured with Oliver's fingers on 14 Oct 2026 (trackprobe2).
+    // Flicks shorter and quicker, nearer VoiceOver's own feel (Oliver, 17 Oct 2026: "less sensitive than VoiceOver").
     let tapTime = 0.30, tapMove: Float = 0.04, multiTapGap = 0.35
-    let flickTime = 0.45, flickMove: Float = 0.11
-    let rotateStep: Float = 30, exploreAfter = 0.28, exploreStep: Float = 0.008
+    let flickTime = 0.55, flickMove: Float = 0.06
+    let rotateStep: Float = 30, exploreAfter = 0.22, exploreStep: Float = 0.008
     let scrubTurns = 3, scrubAmplitude: Float = 0.04
 
     private var start: [Int32: (Float, Float)] = [:]
