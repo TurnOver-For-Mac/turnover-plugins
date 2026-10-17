@@ -4,10 +4,23 @@ TurnOver is in a closed beta. This is what's being worked on and what testers ha
 decided by TurnOver's developer: requests are weighed, not queued. No dates: things arrive when they're solid. To ask
 for something, use Send feedback in the TurnOver menu, or [open a request](../../issues/new/choose) here.
 
-From build 19 there are two TurnOvers from the same code: **TurnOver Beta**, the wide, experimental one testers
-have (plugins, the Windows style, everything), and **TurnOver Commercial**, a smaller, polished reader for a set
-list of apps with VoiceOver doing the rest, being finalised for sale. Beta development slows while Commercial is
-finished; updates and experiments still come, and testers choose which to run.
+From build 20 TurnOver is a public beta (no key needed) with two modes in one app. **Standard** is what it starts
+in: VoiceOver stays on, TurnOver reads a set list of apps and is quiet elsewhere, with almost nothing to set up.
+**Experimental**, one menu item away, is the full screen reader testers have had: every setting, any app you give it,
+the Windows keyboard style. Most work now goes into Standard: making TurnOver behave exactly as VoiceOver does in
+the apps it reads, so that you don't notice it, only its absence.
+
+## Plugins: parked, and why
+
+Plugins (reading rules, keys and labels for an app, made by hand or with an AI) are parked. They are still in the
+code, but no longer offered in the menu, the library's hourly checks have stopped, and nothing new is being built
+on them for now.
+
+The reason is the one people raised: a screen reader runs with deep access to the Mac, and a way to load other
+people's rules into it needs more care than it has had: a reviewed format, a clear line on what a plugin can and
+cannot do, signing, and someone other than the developer looking at the result. Nobody had made one yet, so nothing
+is lost by waiting. The plugin format, the schemas and the helpers in this repository stay public, and the idea
+comes back when it can be done properly.
 
 ## Next
 
@@ -44,17 +57,12 @@ finished; updates and experiments still come, and testers choose which to run.
 - **VoiceOver's** interactive tutorial, caption and braille panels, and the keypad's last keys.
 - **Steam's Windows games** under CrossOver, in TurnOver's Steam support.
 
-## Plugins asked for
-
-These suit plugins, which anyone can make ([how](CONTRIBUTING.md)); some will come from TurnOver itself.
+## Asked for, suited to plugins one day
 
 - **ChatGPT and Codex:** the apps read cleanly, quick keys both ways.
 - **Microsoft Excel:** row and column announcements as you move.
 - **iPhone Mirroring.**
 - **Music, TV and Podcasts:** more beyond what TurnOver reads now.
-
-More: [plugins wanted](../../issues?q=label%3A%22plugin+wanted%22). Parts TurnOver needs for kinds of app it can't
-read yet (Java, Qt, Flutter and others): [parts requests](../../issues?q=label%3A%22parts+request%22).
 
 ## In build 19, out now
 
