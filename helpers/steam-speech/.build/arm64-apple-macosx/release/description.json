@@ -1,0 +1,238 @@
+{
+  "builtTestProducts" : [
+
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.steam-speech-arm64-apple-macosx28.0-release.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/sources",
+      "importPath" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/Sources/steam-speech/Scripts.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/Sources/steam-speech/main.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "steam_speech",
+      "moduleOutputPath" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/Modules/steam_speech.swiftmodule",
+      "objects" : [
+        "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/Scripts.swift.o",
+        "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/main.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-whole-module-optimization",
+        "-num-threads",
+        "10",
+        "-serialize-diagnostics",
+        "-O",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "steam_speech_main",
+        "-swift-version",
+        "5",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "steam_speech"
+      ],
+      "outputFileMapPath" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/Scripts.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/main.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/Modules/steam_speech.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/Sources/steam-speech/Scripts.swift",
+        "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/Sources/steam-speech/main.swift"
+      ],
+      "tempsPath" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build",
+      "wholeModuleOptimization" : true
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "steam_speech" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "steam_speech",
+      "-package-name",
+      "steam_speech",
+      "-c",
+      "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/Sources/steam-speech/Scripts.swift",
+      "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/Sources/steam-speech/main.swift",
+      "-I",
+      "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-whole-module-optimization",
+      "-num-threads",
+      "10",
+      "-serialize-diagnostics",
+      "-O",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "steam_speech_main",
+      "-swift-version",
+      "5",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "steam_speech",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "steam_speech" : [
+
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam-speech.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/Scripts.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/main.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam-speech.product/Objects.LinkFileList"
+    },
+    "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/Sources/steam-speech/Scripts.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/Sources/steam-speech/main.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/sources"
+    },
+    "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"
+    }
+  }
+}

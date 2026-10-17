@@ -2,7 +2,7 @@
 
 TurnOver is in a closed beta. This is what's being worked on and what testers have asked for. What comes next is
 decided by TurnOver's developer: requests are weighed, not queued. No dates: things arrive when they're solid. To ask
-for something, use Send feedback in the TurnOver menu, or [open a request](../../issues/new/choose) here.
+for something, use Send feedback in the TurnOver menu.
 
 From build 20 TurnOver is a public beta (no key needed) with two modes in one app. **Standard** is what it starts
 in: VoiceOver stays on, TurnOver reads a set list of apps and is quiet elsewhere, with almost nothing to set up.
@@ -19,8 +19,8 @@ on them for now.
 The reason is the one people raised: a screen reader runs with deep access to the Mac, and a way to load other
 people's rules into it needs more care than it has had: a reviewed format, a clear line on what a plugin can and
 cannot do, signing, and someone other than the developer looking at the result. Nobody had made one yet, so nothing
-is lost by waiting. The plugin format, the schemas and the helpers in this repository stay public, and the idea
-comes back when it can be done properly.
+is lost by waiting. The plugin files have been taken down from this repository for now, and the idea comes back
+when it can be done properly.
 
 ## Next
 

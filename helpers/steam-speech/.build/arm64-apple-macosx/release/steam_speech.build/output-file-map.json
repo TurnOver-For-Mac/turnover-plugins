@@ -1,0 +1,19 @@
+{
+  "": {
+    "dependencies": "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/steam_speech.d",
+    "object": "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/steam_speech.o",
+    "swift-dependencies": "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/master.swiftdeps"
+  },
+  "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/Sources/steam-speech/Scripts.swift": {
+    "object": "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/Scripts.swift.o",
+    "swiftmodule": "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/Scripts~partial.swiftmodule",
+    "swift-dependencies": "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/Scripts.swiftdeps",
+    "diagnostics": "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/Scripts.dia"
+  },
+  "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/Sources/steam-speech/main.swift": {
+    "object": "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/main.swift.o",
+    "swiftmodule": "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/main~partial.swiftmodule",
+    "swift-dependencies": "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/main.swiftdeps",
+    "diagnostics": "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/steam-speech/.build/arm64-apple-macosx/release/steam_speech.build/main.dia"
+  }
+}

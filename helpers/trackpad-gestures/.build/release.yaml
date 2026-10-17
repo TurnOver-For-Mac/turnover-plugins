@@ -1,0 +1,66 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "PackageStructure": ["<PackageStructure>"]
+  "main": ["<trackpad-gestures-arm64-apple-macosx28.0-release.exe>","<trackpad-gestures-arm64-apple-macosx28.0-release.module>"]
+  "test": ["<trackpad-gestures-arm64-apple-macosx28.0-release.exe>","<trackpad-gestures-arm64-apple-macosx28.0-release.module>"]
+  "trackpad-gestures-arm64-apple-macosx28.0-release.exe": ["<trackpad-gestures-arm64-apple-macosx28.0-release.exe>"]
+  "trackpad-gestures-arm64-apple-macosx28.0-release.module": ["<trackpad-gestures-arm64-apple-macosx28.0-release.module>"]
+default: "main"
+nodes:
+  "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/Sources/trackpad-gestures/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+commands:
+  "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Library/Developer/CommandLineTools/usr/bin/swiftc"]
+    outputs: ["/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"
+
+  "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad-gestures.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/Haptics.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/Recogniser.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/SelfTest.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/main.swift.o"]
+    outputs: ["/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad-gestures.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad-gestures.product/Objects.LinkFileList"
+
+  "/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/Sources/trackpad-gestures/Haptics.swift","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/Sources/trackpad-gestures/Recogniser.swift","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/Sources/trackpad-gestures/SelfTest.swift","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/Sources/trackpad-gestures/main.swift"]
+    outputs: ["/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/sources"]
+    description: "Write auxiliary file /Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/sources"
+
+  "<trackpad-gestures-arm64-apple-macosx28.0-release.exe>":
+    tool: phony
+    inputs: ["/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad-gestures"]
+    outputs: ["<trackpad-gestures-arm64-apple-macosx28.0-release.exe>"]
+
+  "<trackpad-gestures-arm64-apple-macosx28.0-release.module>":
+    tool: phony
+    inputs: ["/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/Haptics.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/Recogniser.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/SelfTest.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/main.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/Modules/trackpad_gestures.swiftmodule"]
+    outputs: ["<trackpad-gestures-arm64-apple-macosx28.0-release.module>"]
+
+  "C.trackpad-gestures-arm64-apple-macosx28.0-release.exe":
+    tool: shell
+    inputs: ["/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/Haptics.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/Recogniser.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/SelfTest.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/main.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad-gestures.product/Objects.LinkFileList"]
+    outputs: ["/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad-gestures"]
+    description: "Linking ./.build/arm64-apple-macosx/release/trackpad-gestures"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-L","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release","-o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad-gestures","-module-name","trackpad_gestures","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-dead_strip","-Xlinker","-alias","-Xlinker","_trackpad_gestures_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad-gestures.product/Objects.LinkFileList","-target","arm64-apple-macosx14.0","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g"]
+
+  "C.trackpad-gestures-arm64-apple-macosx28.0-release.module":
+    tool: shell
+    inputs: ["/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/Sources/trackpad-gestures/Haptics.swift","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/Sources/trackpad-gestures/Recogniser.swift","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/Sources/trackpad-gestures/SelfTest.swift","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/Sources/trackpad-gestures/main.swift","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/sources"]
+    outputs: ["/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/Haptics.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/Recogniser.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/SelfTest.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/main.swift.o","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/Modules/trackpad_gestures.swiftmodule"]
+    description: "Compiling Swift Module 'trackpad_gestures' (4 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","trackpad_gestures","-emit-dependencies","-emit-module","-emit-module-path","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/Modules/trackpad_gestures.swiftmodule","-output-file-map","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/output-file-map.json","-whole-module-optimization","-num-threads","10","-c","@/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/trackpad_gestures.build/sources","-I","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/Modules","-target","arm64-apple-macosx14.0","-whole-module-optimization","-num-threads","10","-serialize-diagnostics","-O","-j10","-DSWIFT_PACKAGE","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/.build/arm64-apple-macosx/release/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","trackpad_gestures_main","-swift-version","5","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","trackpad_gestures"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/Sources/trackpad-gestures/","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/Package.swift","/Users/oliverkennett/Library/Developer/TurnOver/turnover-plugins/helpers/trackpad-gestures/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+
