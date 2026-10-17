@@ -111,7 +111,8 @@ public final class Recogniser {
         if maxFingers == 1, fingers.count == 1, t - startTime >= exploreAfter {
             let p = now.values.first!
             let s = start.values.first!
-            let quick = hypot(p.0 - s.0, p.1 - s.1) > flickMove && t - startTime < flickTime
+            // Once exploring, a move is exploring, however quick (with shorter flicks a rest-then-move read as a flick).
+            let quick = !exploring && hypot(p.0 - s.0, p.1 - s.1) > flickMove && t - startTime < flickTime
             if !quick {
                 if !exploring { exploring = true; out += flushTaps(at: t) }
                 if lastExplore.map({ hypot(p.0 - $0.0, p.1 - $0.1) >= exploreStep }) ?? true {
