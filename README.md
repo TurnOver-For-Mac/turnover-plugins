@@ -1,8 +1,7 @@
-# TurnOver
+# TurnOver plugin library
 
-TurnOver is a screen reader for the Mac that works alongside VoiceOver. This repository holds its public roadmap:
-[what's coming](ROADMAP.md).
+The plugin library and submissions are paused. TurnOver is a free, open-source Mac screen reader that can
+read selected apps while VoiceOver reads the rest of the Mac. The public app source includes developer tools
+and a recorded TextEdit example for trying an app profile locally. [TurnOver source](https://github.com/TurnOver-For-Mac/turnover)
 
-Plugins, and the files that went with them (the plugin format, the guide, the library and the helper programs), have
-been taken down while plugins are parked. The roadmap says why. To ask for something, use Send feedback in the
-TurnOver menu.
+The [roadmap](ROADMAP.md) covers app profiles, the script proposal and plans for keyboard layouts.
