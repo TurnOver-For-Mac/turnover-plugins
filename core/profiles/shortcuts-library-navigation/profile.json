@@ -1,0 +1,20 @@
+{
+  "containerLabels": [
+    {
+      "match": {
+        "role": "AXTable",
+        "identifier": "library.sidebar",
+        "unnamed": true
+      },
+      "name": "Shortcut folders"
+    },
+    {
+      "match": {
+        "role": "AXList",
+        "identifier": "library.grid",
+        "unnamed": true
+      },
+      "name": "Shortcuts grid"
+    }
+  ]
+}

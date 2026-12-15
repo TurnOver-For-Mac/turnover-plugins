@@ -1,0 +1,216 @@
+{
+  "app": "Shortcuts",
+  "bundle": "com.apple.shortcuts",
+  "recorded": "Synthetic approximation of retained repository fixture",
+  "root": 0,
+  "nodes": [
+    {
+      "id": 0,
+      "attrs": {
+        "AXRole": {
+          "s": "AXWindow"
+        },
+        "AXChildren": {
+          "es": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "params": [],
+      "actions": []
+    },
+    {
+      "id": 1,
+      "attrs": {
+        "AXRole": {
+          "s": "AXSplitGroup"
+        },
+        "AXParent": {
+          "e": 0
+        },
+        "AXChildren": {
+          "es": [
+            5,
+            6
+          ]
+        }
+      },
+      "params": [],
+      "actions": []
+    },
+    {
+      "id": 2,
+      "attrs": {
+        "AXRole": {
+          "s": "AXList"
+        },
+        "AXParent": {
+          "e": 0
+        },
+        "AXIdentifier": {
+          "s": "editor.actions"
+        },
+        "AXTitle": {
+          "s": "Editor actions"
+        }
+      },
+      "params": [],
+      "actions": []
+    },
+    {
+      "id": 3,
+      "attrs": {
+        "AXRole": {
+          "s": "AXTable"
+        },
+        "AXParent": {
+          "e": 0
+        },
+        "AXIdentifier": {
+          "s": "library.sidebar"
+        },
+        "AXDescription": {
+          "s": "Folder library"
+        }
+      },
+      "params": [],
+      "actions": []
+    },
+    {
+      "id": 4,
+      "attrs": {
+        "AXRole": {
+          "s": "AXButton"
+        },
+        "AXParent": {
+          "e": 0
+        },
+        "AXIdentifier": {
+          "s": "library.grid"
+        },
+        "AXTitle": {
+          "s": "Grid options"
+        }
+      },
+      "params": [],
+      "actions": [
+        "AXPress"
+      ]
+    },
+    {
+      "id": 5,
+      "attrs": {
+        "AXRole": {
+          "s": "AXScrollArea"
+        },
+        "AXParent": {
+          "e": 1
+        },
+        "AXChildren": {
+          "es": [
+            7
+          ]
+        }
+      },
+      "params": [],
+      "actions": []
+    },
+    {
+      "id": 6,
+      "attrs": {
+        "AXRole": {
+          "s": "AXScrollArea"
+        },
+        "AXParent": {
+          "e": 1
+        },
+        "AXChildren": {
+          "es": [
+            8
+          ]
+        }
+      },
+      "params": [],
+      "actions": []
+    },
+    {
+      "id": 7,
+      "attrs": {
+        "AXRole": {
+          "s": "AXTable"
+        },
+        "AXParent": {
+          "e": 5
+        },
+        "AXChildren": {
+          "es": [
+            9
+          ]
+        },
+        "AXIdentifier": {
+          "s": "library.sidebar"
+        }
+      },
+      "params": [],
+      "actions": []
+    },
+    {
+      "id": 8,
+      "attrs": {
+        "AXRole": {
+          "s": "AXList"
+        },
+        "AXParent": {
+          "e": 6
+        },
+        "AXChildren": {
+          "es": [
+            10
+          ]
+        },
+        "AXIdentifier": {
+          "s": "library.grid"
+        }
+      },
+      "params": [],
+      "actions": []
+    },
+    {
+      "id": 9,
+      "attrs": {
+        "AXRole": {
+          "s": "AXRow"
+        },
+        "AXParent": {
+          "e": 7
+        },
+        "AXTitle": {
+          "s": "All Shortcuts"
+        }
+      },
+      "params": [],
+      "actions": []
+    },
+    {
+      "id": 10,
+      "attrs": {
+        "AXRole": {
+          "s": "AXButton"
+        },
+        "AXParent": {
+          "e": 8
+        },
+        "AXTitle": {
+          "s": "Example shortcut"
+        }
+      },
+      "params": [],
+      "actions": [
+        "AXPress"
+      ]
+    }
+  ]
+}

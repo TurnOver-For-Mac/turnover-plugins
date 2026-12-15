@@ -1,0 +1,70 @@
+[
+  {
+    "name": "The library folder table gets a name",
+    "screen": "example-window.json",
+    "item": {
+      "role": "AXTable",
+      "unnamed": true
+    },
+    "says": "^Shortcut folders, table(?:,|$)"
+  },
+  {
+    "name": "The library grid gets a name",
+    "screen": "example-window.json",
+    "item": {
+      "role": "AXList",
+      "identifier": "library.grid"
+    },
+    "says": "^Shortcuts grid, list(?:,|$)"
+  },
+  {
+    "name": "An already named sidebar keeps its app name",
+    "screen": "example-window.json",
+    "item": {
+      "role": "AXTable",
+      "description": "Folder library"
+    },
+    "says": "^Folder library(?:,|$)",
+    "notSays": "Shortcut folders"
+  },
+  {
+    "name": "The editor’s list keeps its own name",
+    "screen": "example-window.json",
+    "item": {
+      "role": "AXList",
+      "identifier": "editor.actions"
+    },
+    "says": "^Editor actions(?:,|$)",
+    "notSays": "Shortcuts grid"
+  },
+  {
+    "name": "A button sharing the grid identifier keeps its own name",
+    "screen": "example-window.json",
+    "item": {
+      "role": "AXButton",
+      "identifier": "library.grid"
+    },
+    "says": "^Grid options(?:,|$)",
+    "notSays": "Shortcuts grid"
+  },
+  {
+    "name": "The shortcut item keeps its own name",
+    "screen": "example-window.json",
+    "item": {
+      "role": "AXButton",
+      "title": "Example shortcut"
+    },
+    "says": "^Example shortcut(?:,|$)",
+    "notSays": "Shortcuts grid"
+  },
+  {
+    "name": "The folder item keeps its own name",
+    "screen": "example-window.json",
+    "item": {
+      "role": "AXRow",
+      "title": "All Shortcuts"
+    },
+    "says": "^All Shortcuts(?:,|$)",
+    "notSays": "Shortcut folders"
+  }
+]

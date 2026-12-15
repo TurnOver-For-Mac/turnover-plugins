@@ -1,0 +1,140 @@
+{
+  "app": "QuickTime Player",
+  "bundle": "com.apple.QuickTimePlayerX",
+  "recorded": "Synthetic approximation of retained repository fixture",
+  "root": 0,
+  "nodes": [
+    {
+      "id": 0,
+      "attrs": {
+        "AXRole": {
+          "s": "AXWindow"
+        },
+        "AXChildren": {
+          "es": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "params": [],
+      "actions": []
+    },
+    {
+      "id": 1,
+      "attrs": {
+        "AXRole": {
+          "s": "AXGroup"
+        },
+        "AXParent": {
+          "e": 0
+        },
+        "AXChildren": {
+          "es": [
+            5
+          ]
+        }
+      },
+      "params": [],
+      "actions": []
+    },
+    {
+      "id": 2,
+      "attrs": {
+        "AXRole": {
+          "s": "AXSlider"
+        },
+        "AXParent": {
+          "e": 0
+        },
+        "AXDescription": {
+          "s": "Volume"
+        },
+        "AXValueDescription": {
+          "s": "75%"
+        },
+        "AXValue": {
+          "n": 0.75
+        }
+      },
+      "params": [],
+      "actions": [
+        "AXIncrement",
+        "AXDecrement"
+      ]
+    },
+    {
+      "id": 3,
+      "attrs": {
+        "AXRole": {
+          "s": "AXSlider"
+        },
+        "AXParent": {
+          "e": 0
+        },
+        "AXIdentifier": {
+          "s": "timeline"
+        },
+        "AXTitle": {
+          "s": "Seek time"
+        },
+        "AXValueDescription": {
+          "s": "31 seconds"
+        },
+        "AXValue": {
+          "n": 31
+        }
+      },
+      "params": [],
+      "actions": [
+        "AXIncrement",
+        "AXDecrement"
+      ]
+    },
+    {
+      "id": 4,
+      "attrs": {
+        "AXRole": {
+          "s": "AXButton"
+        },
+        "AXParent": {
+          "e": 0
+        },
+        "AXIdentifier": {
+          "s": "timeline"
+        }
+      },
+      "params": [],
+      "actions": [
+        "AXPress"
+      ]
+    },
+    {
+      "id": 5,
+      "attrs": {
+        "AXRole": {
+          "s": "AXSlider"
+        },
+        "AXParent": {
+          "e": 1
+        },
+        "AXIdentifier": {
+          "s": "timeline"
+        },
+        "AXValueDescription": {
+          "s": "12 seconds"
+        },
+        "AXValue": {
+          "n": 12
+        }
+      },
+      "params": [],
+      "actions": [
+        "AXIncrement",
+        "AXDecrement"
+      ]
+    }
+  ]
+}

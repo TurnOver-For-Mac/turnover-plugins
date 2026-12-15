@@ -1,0 +1,23 @@
+{
+  "id": "my-keys",
+  "name": "My own keys",
+  "version": "1.0",
+  "author": "TurnOver",
+  "description": "Edit your own TurnOver shortcuts. Your saved keys still work after you remove the editor. Changes here leave VoiceOver settings alone.",
+  "apps": [],
+  "kind": "profile",
+  "formatVersion": 1,
+  "minimumTurnOver": "2.0",
+  "provides": "my-keys",
+  "summary": "Assign keys to commands and apps in TurnOver.",
+  "contact": "https://github.com/TurnOver-For-Mac/turnover/issues",
+  "privacy": "Your key assignments stay on this Mac.",
+  "license": "MIT",
+  "abilities": [],
+  "changes": [
+    {
+      "version": "1.0",
+      "notes": "First version."
+    }
+  ]
+}

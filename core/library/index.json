@@ -1,0 +1,49 @@
+{
+  "expires": "2026-12-22T15:13:18Z",
+  "format": 1,
+  "issued": "2026-12-15T15:13:18Z",
+  "plugins": [
+    {
+      "abilities": [
+        "read"
+      ],
+      "apps": [
+        "com.apple.QuickTimePlayerX"
+      ],
+      "author": "TurnOver-For-Mac",
+      "description": "Hear “Playback position” on an unnamed playback timeline when reviewing the controls of an audio window. The timeline keeps its existing slider role and time value.",
+      "file": "quicktime-playback-position-0.1.zip",
+      "id": "quicktime-playback-position",
+      "level": "Community",
+      "name": "QuickTime Playback Position",
+      "privacy": "Uses accessibility attributes of matching items in QuickTime Player. Nothing is stored or sent off your Mac by this profile.",
+      "sha256": "db45c7d8e448a09c7fcb9d3c6c2a9c556ee1387197adbfdbc38165888e352bb7",
+      "size": 1314,
+      "summary": "Trial. Names an unnamed QuickTime Player playback slider while keeping its current time available.",
+      "version": "0.1"
+    },
+    {
+      "abilities": [
+        "read"
+      ],
+      "apps": [
+        "com.apple.shortcuts"
+      ],
+      "author": "TurnOver-For-Mac",
+      "description": "Hear “Shortcut folders” on the library sidebar and “Shortcuts grid” on the grid of shortcuts while reviewing the window. The folder and shortcut items keep their own names.",
+      "file": "shortcuts-library-navigation-0.1.zip",
+      "id": "shortcuts-library-navigation",
+      "level": "Community",
+      "name": "Shortcuts Library Navigation",
+      "privacy": "Uses accessibility attributes of matching items in Shortcuts. Nothing is stored or sent off your Mac by this profile.",
+      "sha256": "f8fcc08843ecf154e77695d607cede084056ba0754085d044c1b0fbb22840a1a",
+      "size": 1475,
+      "summary": "Trial. Names the folder sidebar and the shortcuts grid in the Shortcuts library.",
+      "version": "0.1"
+    }
+  ],
+  "sequence": 1,
+  "withdrawn": [
+    "game-speech"
+  ]
+}

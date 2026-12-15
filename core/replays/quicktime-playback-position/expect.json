@@ -1,0 +1,41 @@
+[
+  {
+    "name": "The timeline gets a name and retains its slider role and time",
+    "screen": "example-window.json",
+    "item": {
+      "role": "AXSlider",
+      "unnamed": true
+    },
+    "says": "^Playback position, slider, 12 seconds(?:,|$)"
+  },
+  {
+    "name": "Volume keeps its name and current percentage",
+    "screen": "example-window.json",
+    "item": {
+      "role": "AXSlider",
+      "description": "Volume"
+    },
+    "says": "^Volume, slider, 75%(?:,|$)",
+    "notSays": "Playback position"
+  },
+  {
+    "name": "A timeline that already has a name keeps it",
+    "screen": "example-window.json",
+    "item": {
+      "role": "AXSlider",
+      "title": "Seek time"
+    },
+    "says": "^Seek time, slider, 31 seconds(?:,|$)",
+    "notSays": "Playback position"
+  },
+  {
+    "name": "A button sharing the timeline identifier stays untouched",
+    "screen": "example-window.json",
+    "item": {
+      "role": "AXButton",
+      "identifier": "timeline"
+    },
+    "says": "^button(?:,|$)",
+    "notSays": "Playback position"
+  }
+]

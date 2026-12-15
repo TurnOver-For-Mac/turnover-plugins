@@ -1,0 +1,25 @@
+{
+  "formatVersion": 1,
+  "id": "quicktime-playback-position",
+  "name": "QuickTime Playback Position",
+  "version": "0.1",
+  "summary": "Trial. Names an unnamed QuickTime Player playback slider while keeping its current time available.",
+  "description": "Hear “Playback position” on an unnamed playback timeline when reviewing the controls of an audio window. The timeline keeps its existing slider role and time value.",
+  "author": "TurnOver-For-Mac",
+  "contact": "https://github.com/TurnOver-For-Mac/turnover-plugins/issues",
+  "apps": [
+    "com.apple.QuickTimePlayerX"
+  ],
+  "kind": "profile",
+  "abilities": [
+    "read"
+  ],
+  "privacy": "Uses accessibility attributes of matching items in QuickTime Player. Nothing is stored or sent off your Mac by this profile.",
+  "license": "MIT",
+  "changes": [
+    {
+      "version": "0.1",
+      "notes": "Names the unnamed playback slider."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "labels": [
+    {
+      "match": {
+        "role": "AXSlider",
+        "identifier": "timeline",
+        "unnamed": true
+      },
+      "name": "Playback position"
+    }
+  ]
+}
