@@ -1,6 +1,6 @@
 # TurnOver plugin library
 
-[TurnOver Core trial plugins](core/README.md) are available in Core’s Plugin library. The two optional profiles add names to unnamed controls in QuickTime Player and Shortcuts. They are ready for listening tests.
+[TurnOver Core](core/README.md) offers two downloadable trial profiles for QuickTime Player and Shortcuts. This repository also holds the four profiles bundled with Core, four developer examples, and source for the Phonon voice helper.
 
 ## Original TurnOver
 

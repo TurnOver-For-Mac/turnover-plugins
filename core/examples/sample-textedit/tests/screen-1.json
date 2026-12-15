@@ -1,0 +1,1383 @@
+{
+  "app" : "TextEdit",
+  "application" : 17,
+  "bundle" : "com.apple.TextEdit",
+  "focus" : 8,
+  "nodes" : [
+    {
+      "actions" : [
+        "AXRaise"
+      ],
+      "attrs" : {
+        "AXActivationPoint" : {
+          "pt" : [
+            205,
+            116
+          ]
+        },
+        "AXChildren" : {
+          "es" : [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "AXChildrenInNavigationOrder" : {
+          "es" : [
+            2,
+            4,
+            3,
+            6,
+            7,
+            5,
+            1
+          ]
+        },
+        "AXCloseButton" : {
+          "e" : 2
+        },
+        "AXDocument" : {
+          "s" : "file:\/\/\/Users\/user\/Documents\/Example%20document.txt"
+        },
+        "AXFocused" : {
+          "b" : false
+        },
+        "AXFrame" : {
+          "rc" : [
+            175,
+            100,
+            656,
+            422
+          ]
+        },
+        "AXFullScreen" : {
+          "b" : false
+        },
+        "AXFullScreenButton" : {
+          "e" : 3
+        },
+        "AXIdentifier" : {
+          "s" : "_NS:31"
+        },
+        "AXMain" : {
+          "b" : true
+        },
+        "AXMinimizeButton" : {
+          "e" : 4
+        },
+        "AXMinimized" : {
+          "b" : false
+        },
+        "AXModal" : {
+          "b" : false
+        },
+        "AXParent" : {
+          "e" : 17
+        },
+        "AXPosition" : {
+          "pt" : [
+            175,
+            100
+          ]
+        },
+        "AXProxy" : {
+          "e" : 6
+        },
+        "AXRole" : {
+          "s" : "AXWindow"
+        },
+        "AXRoleDescription" : {
+          "s" : "standard window"
+        },
+        "AXSize" : {
+          "sz" : [
+            656,
+            422
+          ]
+        },
+        "AXSubrole" : {
+          "s" : "AXStandardWindow"
+        },
+        "AXTitle" : {
+          "s" : "Example document.txt"
+        },
+        "AXTitleUIElement" : {
+          "e" : 7
+        },
+        "AXZoomButton" : {
+          "e" : 3
+        }
+      },
+      "id" : 0,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+        "AXScrollLeftByPage",
+        "AXScrollRightByPage",
+        "AXScrollUpByPage",
+        "AXScrollDownByPage"
+      ],
+      "attrs" : {
+        "AXChildren" : {
+          "es" : [
+            8,
+            9,
+            10
+          ]
+        },
+        "AXChildrenInNavigationOrder" : {
+          "es" : [
+            9,
+            8,
+            10
+          ]
+        },
+        "AXContentSize" : {
+          "sz" : [
+            656,
+            6195.5
+          ]
+        },
+        "AXContents" : {
+          "es" : [
+            8
+          ]
+        },
+        "AXFocused" : {
+          "b" : false
+        },
+        "AXFrame" : {
+          "rc" : [
+            175,
+            132,
+            656,
+            390
+          ]
+        },
+        "AXHorizontalScrollBar" : {
+          "e" : 9
+        },
+        "AXIdentifier" : {
+          "s" : "_NS:8"
+        },
+        "AXParent" : {
+          "e" : 0
+        },
+        "AXPosition" : {
+          "pt" : [
+            175,
+            132
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXScrollArea"
+        },
+        "AXRoleDescription" : {
+          "s" : "scroll area"
+        },
+        "AXSize" : {
+          "sz" : [
+            656,
+            390
+          ]
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXVerticalScrollBar" : {
+          "e" : 10
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 1,
+      "params" : [
+        "AXReplaceRangeWithText",
+        "AXScrollToShowDescendant"
+      ]
+    },
+    {
+      "actions" : [
+        "AXPress"
+      ],
+      "attrs" : {
+        "AXEdited" : {
+          "b" : false
+        },
+        "AXEnabled" : {
+          "b" : true
+        },
+        "AXFocused" : {
+          "b" : false
+        },
+        "AXFrame" : {
+          "rc" : [
+            183,
+            108,
+            16,
+            16
+          ]
+        },
+        "AXParent" : {
+          "e" : 0
+        },
+        "AXPosition" : {
+          "pt" : [
+            183,
+            108
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXButton"
+        },
+        "AXRoleDescription" : {
+          "s" : "close button"
+        },
+        "AXSize" : {
+          "sz" : [
+            16,
+            16
+          ]
+        },
+        "AXSubrole" : {
+          "s" : "AXCloseButton"
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 2,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+        "AXPress",
+        "AXZoomWindow",
+        "AXShowMenu"
+      ],
+      "attrs" : {
+        "AXChildren" : {
+          "es" : [
+            11
+          ]
+        },
+        "AXEnabled" : {
+          "b" : true
+        },
+        "AXFocused" : {
+          "b" : false
+        },
+        "AXFrame" : {
+          "rc" : [
+            229,
+            108,
+            16,
+            16
+          ]
+        },
+        "AXHelp" : {
+          "s" : "this button also has an action to zoom the window"
+        },
+        "AXParent" : {
+          "e" : 0
+        },
+        "AXPosition" : {
+          "pt" : [
+            229,
+            108
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXButton"
+        },
+        "AXRoleDescription" : {
+          "s" : "full screen button"
+        },
+        "AXSize" : {
+          "sz" : [
+            16,
+            16
+          ]
+        },
+        "AXSubrole" : {
+          "s" : "AXFullScreenButton"
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 3,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+        "AXPress"
+      ],
+      "attrs" : {
+        "AXEnabled" : {
+          "b" : true
+        },
+        "AXFocused" : {
+          "b" : false
+        },
+        "AXFrame" : {
+          "rc" : [
+            206,
+            108,
+            16,
+            16
+          ]
+        },
+        "AXParent" : {
+          "e" : 0
+        },
+        "AXPosition" : {
+          "pt" : [
+            206,
+            108
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXButton"
+        },
+        "AXRoleDescription" : {
+          "s" : "minimise button"
+        },
+        "AXSize" : {
+          "sz" : [
+            16,
+            16
+          ]
+        },
+        "AXSubrole" : {
+          "s" : "AXMinimizeButton"
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 4,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+        "AXPress",
+        "AXShowMenu"
+      ],
+      "attrs" : {
+        "AXChildren" : {
+          "es" : [
+
+          ]
+        },
+        "AXDescription" : {
+          "s" : "document actions"
+        },
+        "AXEnabled" : {
+          "b" : false
+        },
+        "AXFocused" : {
+          "b" : false
+        },
+        "AXFrame" : {
+          "rc" : [
+            435,
+            107,
+            12,
+            18
+          ]
+        },
+        "AXParent" : {
+          "e" : 0
+        },
+        "AXPosition" : {
+          "pt" : [
+            435,
+            107
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXMenuButton"
+        },
+        "AXRoleDescription" : {
+          "s" : "menu button"
+        },
+        "AXSize" : {
+          "sz" : [
+            12,
+            18
+          ]
+        },
+        "AXTitle" : {
+          "s" : ""
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 5,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+
+      ],
+      "attrs" : {
+        "AXEnabled" : {
+          "b" : true
+        },
+        "AXFocused" : {
+          "b" : false
+        },
+        "AXFrame" : {
+          "rc" : [
+            256,
+            106,
+            18,
+            18
+          ]
+        },
+        "AXParent" : {
+          "e" : 0
+        },
+        "AXPosition" : {
+          "pt" : [
+            256,
+            106
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXImage"
+        },
+        "AXRoleDescription" : {
+          "s" : "image"
+        },
+        "AXSize" : {
+          "sz" : [
+            18,
+            18
+          ]
+        },
+        "AXTitle" : {
+          "s" : "Example document.txt"
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 6,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+
+      ],
+      "attrs" : {
+        "AXChildren" : {
+          "es" : [
+
+          ]
+        },
+        "AXChildrenInNavigationOrder" : {
+          "es" : [
+
+          ]
+        },
+        "AXEnabled" : {
+          "b" : true
+        },
+        "AXFocused" : {
+          "b" : false
+        },
+        "AXFrame" : {
+          "rc" : [
+            275,
+            108,
+            161,
+            16
+          ]
+        },
+        "AXInsertionPointLineNumber" : {
+          "n" : 0
+        },
+        "AXNumberOfCharacters" : {
+          "n" : 23
+        },
+        "AXParent" : {
+          "e" : 0
+        },
+        "AXPosition" : {
+          "pt" : [
+            275,
+            108
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXStaticText"
+        },
+        "AXRoleDescription" : {
+          "s" : "text"
+        },
+        "AXSelectedTextRange" : {
+          "rg" : [
+            0,
+            0
+          ]
+        },
+        "AXSize" : {
+          "sz" : [
+            161,
+            16
+          ]
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXValue" : {
+          "s" : "Example document.txt"
+        },
+        "AXVisibleCharacterRange" : {
+          "rg" : [
+            0,
+            23
+          ]
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 7,
+      "params" : [
+        "AXLineForIndex",
+        "AXRangeForLine",
+        "AXBoundsForRange",
+        "AXStringForRange",
+        "AXAttributedStringForRange",
+        "AXRangeForPosition",
+        "AXRangeForIndex",
+        "AXStyleRangeForIndex",
+        "AXReplaceRangeWithText",
+        "AXRTFForRange"
+      ]
+    },
+    {
+      "actions" : [
+        "AXShowMenu"
+      ],
+      "attrs" : {
+        "AXChildren" : {
+          "es" : [
+
+          ]
+        },
+        "AXChildrenInNavigationOrder" : {
+          "es" : [
+
+          ]
+        },
+        "AXFocused" : {
+          "b" : true
+        },
+        "AXFrame" : {
+          "rc" : [
+            175,
+            132,
+            656,
+            6195.5
+          ]
+        },
+        "AXIdentifier" : {
+          "s" : "First Text View"
+        },
+        "AXInsertionPointLineNumber" : {
+          "n" : 0
+        },
+        "AXNumberOfCharacters" : {
+          "n" : 53
+        },
+        "AXParent" : {
+          "e" : 1
+        },
+        "AXPosition" : {
+          "pt" : [
+            175,
+            132
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXTextArea"
+        },
+        "AXRoleDescription" : {
+          "s" : "text entry area"
+        },
+        "AXSelectedText" : {
+          "s" : ""
+        },
+        "AXSelectedTextRange" : {
+          "rg" : [
+            0,
+            0
+          ]
+        },
+        "AXSharedCharacterRange" : {
+          "rg" : [
+            0,
+            53
+          ]
+        },
+        "AXSharedTextUIElements" : {
+          "es" : [
+            8
+          ]
+        },
+        "AXSize" : {
+          "sz" : [
+            656,
+            6195.5
+          ]
+        },
+        "AXTextInputMarkedRange" : {
+          "rg" : [
+            53,
+            0
+          ]
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXValue" : {
+          "s" : "This is an example document for the TextEdit profile."
+        },
+        "AXVisibleCharacterRange" : {
+          "rg" : [
+            0,
+            53
+          ]
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 8,
+      "params" : [
+        "AXLineForIndex",
+        "AXRangeForLine",
+        "AXBoundsForRange",
+        "AXStringForRange",
+        "AXAttributedStringForRange",
+        "AXRangeForPosition",
+        "AXRangeForIndex",
+        "AXStyleRangeForIndex",
+        "AXSharedTextElementForIndex",
+        "AXReplaceRangeWithText",
+        "AXRTFForRange"
+      ]
+    },
+    {
+      "actions" : [
+
+      ],
+      "attrs" : {
+        "AXChildren" : {
+          "es" : [
+
+          ]
+        },
+        "AXChildrenInNavigationOrder" : {
+          "es" : [
+
+          ]
+        },
+        "AXEnabled" : {
+          "b" : false
+        },
+        "AXFocused" : {
+          "b" : false
+        },
+        "AXFrame" : {
+          "rc" : [
+            181.5,
+            504,
+            643,
+            19
+          ]
+        },
+        "AXHidden" : {
+          "b" : true
+        },
+        "AXIdentifier" : {
+          "s" : "_NS:24"
+        },
+        "AXOrientation" : {
+          "s" : "AXHorizontalOrientation"
+        },
+        "AXParent" : {
+          "e" : 1
+        },
+        "AXPosition" : {
+          "pt" : [
+            181.5,
+            504
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXScrollBar"
+        },
+        "AXRoleDescription" : {
+          "s" : "scroll bar"
+        },
+        "AXSize" : {
+          "sz" : [
+            643,
+            19
+          ]
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXValue" : {
+          "n" : 0.18518517911434174
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 9,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+
+      ],
+      "attrs" : {
+        "AXChildren" : {
+          "es" : [
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "AXChildrenInNavigationOrder" : {
+          "es" : [
+            13,
+            14,
+            16,
+            12,
+            15
+          ]
+        },
+        "AXEnabled" : {
+          "b" : true
+        },
+        "AXFocused" : {
+          "b" : false
+        },
+        "AXFrame" : {
+          "rc" : [
+            813,
+            131,
+            19,
+            384.5
+          ]
+        },
+        "AXHidden" : {
+          "b" : true
+        },
+        "AXIdentifier" : {
+          "s" : "_NS:27"
+        },
+        "AXOrientation" : {
+          "s" : "AXVerticalOrientation"
+        },
+        "AXParent" : {
+          "e" : 1
+        },
+        "AXPosition" : {
+          "pt" : [
+            813,
+            131
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXScrollBar"
+        },
+        "AXRoleDescription" : {
+          "s" : "scroll bar"
+        },
+        "AXSize" : {
+          "sz" : [
+            19,
+            384.5
+          ]
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXValue" : {
+          "n" : 0
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 10,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+
+      ],
+      "attrs" : {
+        "AXChildren" : {
+          "es" : [
+
+          ]
+        },
+        "AXChildrenInNavigationOrder" : {
+          "es" : [
+
+          ]
+        },
+        "AXFocused" : {
+          "b" : false
+        },
+        "AXFrame" : {
+          "rc" : [
+            230,
+            109,
+            14,
+            14
+          ]
+        },
+        "AXParent" : {
+          "e" : 3
+        },
+        "AXPosition" : {
+          "pt" : [
+            230,
+            109
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXGroup"
+        },
+        "AXRoleDescription" : {
+          "s" : "group"
+        },
+        "AXSize" : {
+          "sz" : [
+            14,
+            14
+          ]
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 11,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+
+      ],
+      "attrs" : {
+        "AXFrame" : {
+          "rc" : [
+            822,
+            135,
+            6,
+            26
+          ]
+        },
+        "AXParent" : {
+          "e" : 10
+        },
+        "AXPosition" : {
+          "pt" : [
+            822,
+            135
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXValueIndicator"
+        },
+        "AXRoleDescription" : {
+          "s" : "value indicator"
+        },
+        "AXSize" : {
+          "sz" : [
+            6,
+            26
+          ]
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXValue" : {
+          "n" : 0
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 12,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+        "AXPress"
+      ],
+      "attrs" : {
+        "AXFrame" : {
+          "rc" : [
+            814,
+            132,
+            0,
+            0
+          ]
+        },
+        "AXParent" : {
+          "e" : 10
+        },
+        "AXPosition" : {
+          "pt" : [
+            814,
+            132
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXButton"
+        },
+        "AXRoleDescription" : {
+          "s" : "increment arrow button"
+        },
+        "AXSize" : {
+          "sz" : [
+            0,
+            0
+          ]
+        },
+        "AXSubrole" : {
+          "s" : "AXIncrementArrow"
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 13,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+        "AXPress"
+      ],
+      "attrs" : {
+        "AXFrame" : {
+          "rc" : [
+            814,
+            132,
+            0,
+            0
+          ]
+        },
+        "AXParent" : {
+          "e" : 10
+        },
+        "AXPosition" : {
+          "pt" : [
+            814,
+            132
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXButton"
+        },
+        "AXRoleDescription" : {
+          "s" : "decrement arrow button"
+        },
+        "AXSize" : {
+          "sz" : [
+            0,
+            0
+          ]
+        },
+        "AXSubrole" : {
+          "s" : "AXDecrementArrow"
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 14,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+        "AXPress"
+      ],
+      "attrs" : {
+        "AXFrame" : {
+          "rc" : [
+            822,
+            161,
+            6,
+            350.5
+          ]
+        },
+        "AXParent" : {
+          "e" : 10
+        },
+        "AXPosition" : {
+          "pt" : [
+            822,
+            161
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXButton"
+        },
+        "AXRoleDescription" : {
+          "s" : "increment page button"
+        },
+        "AXSize" : {
+          "sz" : [
+            6,
+            350.5
+          ]
+        },
+        "AXSubrole" : {
+          "s" : "AXIncrementPage"
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 15,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+        "AXPress"
+      ],
+      "attrs" : {
+        "AXFrame" : {
+          "rc" : [
+            822,
+            135,
+            6,
+            0
+          ]
+        },
+        "AXParent" : {
+          "e" : 10
+        },
+        "AXPosition" : {
+          "pt" : [
+            822,
+            135
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXButton"
+        },
+        "AXRoleDescription" : {
+          "s" : "decrement page button"
+        },
+        "AXSize" : {
+          "sz" : [
+            6,
+            0
+          ]
+        },
+        "AXSubrole" : {
+          "s" : "AXDecrementPage"
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 0
+        },
+        "AXWindow" : {
+          "e" : 0
+        }
+      },
+      "id" : 16,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+
+      ],
+      "attrs" : {
+        "AXChildren" : {
+          "es" : [
+            0
+          ]
+        },
+        "AXChildrenInNavigationOrder" : {
+          "es" : [
+            18,
+            19,
+            0
+          ]
+        },
+        "AXEnhancedUserInterface" : {
+          "b" : true
+        },
+        "AXFocusedUIElement" : {
+          "e" : 8
+        },
+        "AXFocusedWindow" : {
+          "e" : 0
+        },
+        "AXFrontmost" : {
+          "b" : true
+        },
+        "AXFunctionRowTopLevelElements" : {
+          "es" : [
+
+          ]
+        },
+        "AXHidden" : {
+          "b" : false
+        },
+        "AXMainWindow" : {
+          "e" : 0
+        },
+        "AXMenuBar" : {
+          "e" : 18
+        },
+        "AXPreferredLanguage" : {
+          "s" : "en_GB"
+        },
+        "AXRole" : {
+          "s" : "AXApplication"
+        },
+        "AXRoleDescription" : {
+          "s" : "application"
+        },
+        "AXTitle" : {
+          "s" : "TextEdit"
+        },
+        "AXWindows" : {
+          "es" : [
+            0,
+            19
+          ]
+        }
+      },
+      "id" : 17,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+        "AXCancel"
+      ],
+      "attrs" : {
+        "AXChildren" : {
+          "es" : [
+
+          ]
+        },
+        "AXEnabled" : {
+          "b" : true
+        },
+        "AXFrame" : {
+          "rc" : [
+            0,
+            0,
+            1470,
+            33
+          ]
+        },
+        "AXIdentifier" : {
+          "s" : "_NS:834"
+        },
+        "AXParent" : {
+          "e" : 17
+        },
+        "AXPosition" : {
+          "pt" : [
+            0,
+            0
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXMenuBar"
+        },
+        "AXSelectedChildren" : {
+          "es" : [
+
+          ]
+        },
+        "AXSize" : {
+          "sz" : [
+            1470,
+            33
+          ]
+        },
+        "AXTopLevelUIElement" : {
+          "e" : 18
+        },
+        "AXVisibleChildren" : {
+          "es" : [
+
+          ]
+        }
+      },
+      "id" : 18,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    },
+    {
+      "actions" : [
+        "AXRaise"
+      ],
+      "attrs" : {
+        "AXActivationPoint" : {
+          "pt" : [
+            176,
+            87
+          ]
+        },
+        "AXChildren" : {
+          "es" : [
+
+          ]
+        },
+        "AXChildrenInNavigationOrder" : {
+          "es" : [
+
+          ]
+        },
+        "AXDocument" : {
+          "s" : "file:\/\/\/Users\/user\/Documents\/Another%20example.txt"
+        },
+        "AXFocused" : {
+          "b" : false
+        },
+        "AXFrame" : {
+          "rc" : [
+            146,
+            71,
+            656,
+            422
+          ]
+        },
+        "AXFullScreen" : {
+          "b" : false
+        },
+        "AXIdentifier" : {
+          "s" : "_NS:31"
+        },
+        "AXMain" : {
+          "b" : false
+        },
+        "AXMinimized" : {
+          "b" : false
+        },
+        "AXModal" : {
+          "b" : false
+        },
+        "AXParent" : {
+          "e" : 17
+        },
+        "AXPosition" : {
+          "pt" : [
+            146,
+            71
+          ]
+        },
+        "AXRole" : {
+          "s" : "AXWindow"
+        },
+        "AXRoleDescription" : {
+          "s" : "standard window"
+        },
+        "AXSize" : {
+          "sz" : [
+            656,
+            422
+          ]
+        },
+        "AXSubrole" : {
+          "s" : "AXStandardWindow"
+        },
+        "AXTitle" : {
+          "s" : "Another example.txt"
+        }
+      },
+      "id" : 19,
+      "params" : [
+        "AXReplaceRangeWithText"
+      ]
+    }
+  ],
+  "recorded" : "2026-10-08T09:07:57Z",
+  "root" : 0
+}

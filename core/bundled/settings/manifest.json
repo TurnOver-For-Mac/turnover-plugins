@@ -1,0 +1,23 @@
+{
+  "id": "settings",
+  "name": "Settings",
+  "version": "1.0",
+  "author": "TurnOver",
+  "description": "Moves plugin controls into TurnOver Settings. Removing this plugin returns the controls to the Plugins menu and keeps your saved choices.",
+  "apps": [],
+  "kind": "profile",
+  "formatVersion": 1,
+  "minimumTurnOver": "2.0",
+  "provides": "settings",
+  "summary": "Manage plugin settings in TurnOver Settings.",
+  "contact": "https://github.com/TurnOver-For-Mac/turnover/issues",
+  "privacy": "The window reads and changes your TurnOver preferences on this Mac.",
+  "license": "MIT",
+  "abilities": [],
+  "changes": [
+    {
+      "version": "1.0",
+      "notes": "First version."
+    }
+  ]
+}
